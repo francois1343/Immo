@@ -446,3 +446,14 @@
 .estimate-failure {
   font-size: var(--fs-b, 15px);
 }
+/* ── Adresse du bien : rue, numéro et boîte, affichés une fois la commune indiquée ── */
+.address-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+@media (max-width: 300px) {
+  .address-row {
+    grid-template-columns: 1fr;
+  }
+}

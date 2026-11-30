@@ -412,3 +412,60 @@ test("contract: the stored request is exactly the shape the cockpit expects", as
     "origine",
   ]);
 });
+
+/* Address of the property: optional, suggested from the official register. */
+test("the address of the property is optional, checked, and written on one line", () => {
+  assert.equal(core.validate(good, lib).ok, true);
+  for (const k of ["rue", "numero", "boite"]) assert.equal(k in core.validate(good, lib).value, false, k);
+  const full = core.validate({ ...good, rue: "  Rue les   Trous ", numero: "12A", boite: "3" }, lib);
+  assert.equal(full.ok, true);
+  assert.deepEqual([full.value.rue, full.value.numero, full.value.boite], ["Rue les Trous", "12A", "3"]);
+  assert.equal(core.addressLine(full.value), "Rue les Trous 12A, bte 3");
+  assert.equal(core.addressLine({ rue: "Rue du Moulin" }), "Rue du Moulin");
+  assert.equal(core.addressLine({}), "");
+  for (const numero of ["12", "12 bis", "12-14", "12/1", "3B"]) assert.equal(core.validate({ ...good, numero }, lib).ok, true, numero);
+  for (const [k, v] of [
+    ["rue", "<script>"],
+    ["rue", "x".repeat(101)],
+    ["numero", "douze"],
+    ["numero", "12345678901"],
+    ["boite", "#3"],
+  ]) {
+    const r = core.validate({ ...good, [k]: v }, lib);
+    assert.equal(r.errors[k], core.MESSAGES[k], k + " " + v);
+  }
+  assert.ok(core.mailText(full.value).includes("Adresse : Rue les Trous 12A, bte 3"));
+  assert.ok(!core.mailText(core.validate(good, lib).value).includes("Adresse"));
+  const settings = mailSettings({ SMTP_PASSWORD: "x" });
+  const record = { id: "12345678-aaaa", receivedAt: "2026-11-30T10:00:00Z", ...full.value };
+  assert.ok(inquiryMail(record, settings).text.includes("Commune : Beaumont\nAdresse du bien : Rue les Trous 12A, bte 3\n"));
+  assert.ok(!inquiryMail({ ...record, rue: undefined, numero: undefined, boite: undefined }, settings).text.includes("Adresse du bien"));
+});
+test("every commune of the form has its streets, and every street is an accepted answer", () => {
+  const html = read("content/estimation/index.html");
+  const data = JSON.parse(read("public/rues.json"));
+  const options = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1].replace(/&#39;|&apos;/g, "'"));
+  assert.ok(options.length > 90);
+  for (const name of options) {
+    const groups = data.places[core.placeKey(name)];
+    assert.ok(Array.isArray(groups) && groups.length > 0, name);
+    for (const g of groups) assert.ok(data.streets[g].length > 0, name + " / " + g);
+  }
+  assert.equal(Object.keys(data.places).length, options.length);
+  assert.ok(data.places.barbencon.flatMap((g) => data.streets[g]).includes("Rue les Trous"));
+  /* A commune name reads all its villages. */
+  assert.ok(data.places.beaumont.flatMap((g) => data.streets[g]).includes("Rue les Trous"));
+  for (const list of Object.values(data.streets))
+    for (const street of list) assert.equal(core.validate({ ...good, rue: street }, lib).ok, true, street);
+  assert.ok(data.source.includes("CC BY 4.0") && read("content/mentions-legales.html").includes("BeSt"));
+  /* Only names: no number, no position. */
+  assert.deepEqual(Object.keys(data), ["source", "updatedOn", "places", "streets"]);
+  /* The fields wait for the commune, and stay optional. */
+  assert.ok(html.includes('id="address-fields" hidden'));
+  for (const name of ["rue", "numero", "boite"]) {
+    const input = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
+    assert.ok(!/\brequired\b/.test(input) && input.includes(`err-${name}`), name);
+  }
+  assert.ok(read("scripts/build.cjs").includes('"rues.json"'));
+  assert.ok(read("content/politique-confidentialite.html").includes("l’adresse du bien"));
+});

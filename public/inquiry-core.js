@@ -16,6 +16,9 @@
   const CALLBACKS = ["Matin", "Après-midi", "Soirée", "Peu importe"];
   const FIELDS = [
     "commune",
+    "rue",
+    "numero",
+    "boite",
     "type",
     "delai",
     "prenom",
@@ -27,6 +30,9 @@
   ];
   const LIMITS = {
     commune: 80,
+    rue: 100,
+    numero: 10,
+    boite: 10,
     prenom: 60,
     telephone: 30,
     email: 120,
@@ -35,6 +41,9 @@
   };
   const MESSAGES = {
     commune: "Indiquez la commune du bien.",
+    rue: "Vérifiez le nom de la rue, ou laissez ce champ vide.",
+    numero: "Vérifiez le numéro, par exemple 12 ou 12A, ou laissez ce champ vide.",
+    boite: "Vérifiez la boîte, par exemple 3 ou B, ou laissez ce champ vide.",
     type: "Choisissez le type de bien.",
     delai: "Choisissez votre calendrier.",
     prenom: "Indiquez votre prénom.",
@@ -54,6 +63,28 @@
           .trim()
       : "";
   const NAME = /^[\p{L}][\p{L}\p{M}' ’.-]*$/u;
+  /* Address of the property, always optional: a street name as the address
+     register writes it, a house number (12, 12A, 12-14, 12 bis) and a box. */
+  const STREET = /^[\p{L}\d][\p{L}\p{M}\d' ’".,()/-]*$/u;
+  const NUMBER = /^\d[\p{L}\d ./-]*$/u;
+  const BOX = /^[\p{L}\d][\p{L}\d ./-]*$/u;
+  const ADDRESS = { rue: STREET, numero: NUMBER, boite: BOX };
+  /* Comparison key of a place name: no accent, no case, hyphens only. The
+     street list (public/rues.json) is indexed with it. */
+  const placeKey = (v) =>
+    clean(v)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  /* "Rue les Trous 12, bte 3": one line, empty when nothing was given. */
+  const addressLine = (v) => {
+    const src = v && typeof v === "object" ? v : {};
+    const street = [clean(src.rue), clean(src.numero)].filter(Boolean).join(" ");
+    const box = clean(src.boite);
+    return [street, box ? "bte " + box : ""].filter(Boolean).join(", ");
+  };
   const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 
   /* Strict fallback used only when libphonenumber could not be loaded in the
@@ -108,6 +139,12 @@
     if (!commune || commune.length > LIMITS.commune || !NAME.test(commune))
       errors.commune = MESSAGES.commune;
     else value.commune = commune;
+    for (const k of ["rue", "numero", "boite"]) {
+      const v = text(k);
+      if (!v) continue;
+      if (v.length > LIMITS[k] || !ADDRESS[k].test(v)) errors[k] = MESSAGES[k];
+      else value[k] = v;
+    }
     for (const [k, list] of [
       ["type", TYPES],
       ["delai", DELAYS],
@@ -155,6 +192,7 @@
       "Bonjour Martin,",
       "",
       `Je souhaite échanger au sujet d’un bien à ${v.commune}.`,
+      addressLine(v) ? `Adresse : ${addressLine(v)}` : null,
       `Type : ${v.type}`,
       `Calendrier : ${v.delai}`,
       `Prénom : ${v.prenom}`,
@@ -177,6 +215,8 @@
     LIMITS,
     MESSAGES,
     clean,
+    placeKey,
+    addressLine,
     parsePhone,
     validate,
     mailText,
