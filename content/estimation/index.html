@@ -76,6 +76,27 @@
                 <datalist id="communes"><!-- gen:commune-options --><option value="Aublain"></option><option value="Baileux"></option><option value="Bailièvre"></option><option value="Barbençon"></option><option value="Beaumont"></option><option value="Beignée"></option><option value="Bersillies-l’Abbaye"></option><option value="Berzée"></option><option value="Biercée"></option><option value="Biesme-sous-Thuin"></option><option value="Bourlers"></option><option value="Boussu-en-Fagne"></option><option value="Boussu-lez-Walcourt"></option><option value="Castillon"></option><option value="Cerfontaine"></option><option value="Chastrès"></option><option value="Chimay"></option><option value="Clermont"></option><option value="Cour-sur-Heure"></option><option value="Dailly"></option><option value="Daussois"></option><option value="Donstiennes"></option><option value="Erpion"></option><option value="Fagnolle"></option><option value="Fontaine-Valmont"></option><option value="Fontenelle"></option><option value="Forges"></option><option value="Fourbechies"></option><option value="Fraire"></option><option value="Franchimont"></option><option value="Froidchapelle"></option><option value="Gourdinne"></option><option value="Gozée"></option><option value="Grandrieu"></option><option value="Ham-sur-Heure"></option><option value="Ham-sur-Heure-Nalinnes"></option><option value="Hantes-Wihéries"></option><option value="Jamagne"></option><option value="Jamiolle"></option><option value="Jamioulx"></option><option value="L’Escaillère"></option><option value="Labuissière"></option><option value="Landelies"></option><option value="Laneffe"></option><option value="Leers-et-Fosteau"></option><option value="Leugnies"></option><option value="Leval-Chaudeville"></option><option value="Lompret"></option><option value="Marbaix-la-Tour"></option><option value="Mariembourg"></option><option value="Merbes-le-Château"></option><option value="Merbes-Sainte-Marie"></option><option value="Merlemont"></option><option value="Montbliart"></option><option value="Montignies-Saint-Christophe"></option><option value="Montigny-le-Tilleul"></option><option value="Nalinnes"></option><option value="Neuville"></option><option value="Omezée"></option><option value="Philippeville"></option><option value="Pry"></option><option value="Ragnies"></option><option value="Rance"></option><option value="Renlies"></option><option value="Rièzes"></option><option value="Robechies"></option><option value="Rognée"></option><option value="Roly"></option><option value="Romedenne"></option><option value="Saint-Remy"></option><option value="Salles"></option><option value="Samart"></option><option value="Sart-en-Fagne"></option><option value="Sautin"></option><option value="Sautour"></option><option value="Senzeilles"></option><option value="Silenrieux"></option><option value="Sivry"></option><option value="Sivry-Rance"></option><option value="Solre-Saint-Géry"></option><option value="Solre-sur-Sambre"></option><option value="Somzée"></option><option value="Soumoy"></option><option value="Strée"></option><option value="Surice"></option><option value="Tarcienne"></option><option value="Thirimont"></option><option value="Thuillies"></option><option value="Thuin"></option><option value="Thy-le-Château"></option><option value="Vaulx-lez-Chimay"></option><option value="Vergnies"></option><option value="Villers-Deux-Églises"></option><option value="Villers-en-Fagne"></option><option value="Villers-la-Tour"></option><option value="Villers-le-Gambon"></option><option value="Virelles"></option><option value="Vodecée"></option><option value="Vogenée"></option><option value="Walcourt"></option><option value="Yves-Gomezée"></option><!-- /gen:commune-options --></datalist>
                 <p class="field-error" id="err-commune" hidden></p>
               </div>
+              <div class="address" id="address-fields" hidden>
+                <div class="field" data-field>
+                  <label for="f-rue">Rue</label>
+                  <input id="f-rue" name="rue" list="rues" autocomplete="off" autocapitalize="words" enterkeyhint="next" maxlength="100" required aria-describedby="hint-rue err-rue" placeholder="Ex. Rue de l’Église" />
+                  <datalist id="rues"></datalist>
+                  <p class="field-hint" id="hint-rue" aria-live="polite"></p>
+                  <p class="field-error" id="err-rue" hidden></p>
+                </div>
+                <div class="address-row">
+                  <div class="field" data-field>
+                    <label for="f-numero">Numéro</label>
+                    <input id="f-numero" name="numero" autocomplete="off" autocapitalize="characters" enterkeyhint="next" maxlength="10" required aria-describedby="err-numero" placeholder="Ex. 12" />
+                    <p class="field-error" id="err-numero" hidden></p>
+                  </div>
+                  <div class="field" data-field>
+                    <label for="f-boite">Boîte <span class="optional">facultatif</span></label>
+                    <input id="f-boite" name="boite" autocomplete="off" autocapitalize="characters" enterkeyhint="next" maxlength="10" aria-describedby="err-boite" placeholder="Ex. 3" />
+                    <p class="field-error" id="err-boite" hidden></p>
+                  </div>
+                </div>
+              </div>
               <fieldset class="choice" data-field aria-describedby="err-type">
                 <legend>Type de bien</legend>
                 <div class="chips chips-icons">

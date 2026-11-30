@@ -21,6 +21,7 @@ const files = [
   "estimation.css",
   "estimation.js",
   "inquiry-core.js",
+  "rues.json",
   "legal.css",
   "footer.css",
   "fonts.css",

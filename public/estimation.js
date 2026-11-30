@@ -20,7 +20,7 @@
     submit = $("#estimate-submit"),
     phoneHint = $("#hint-telephone");
   const STEP_FIELDS = [
-    ["commune", "type", "delai"],
+    ["commune", "rue", "numero", "boite", "type", "delai"],
     ["prenom", "telephone", "email", "rappel", "message"],
   ];
   const STEP_NAMES = ["Votre bien", "Vos coordonnées"];
@@ -102,9 +102,67 @@
 
   function recap() {
     const v = values();
-    $("#recap-bien").textContent = [v.type, v.commune.trim(), v.delai]
+    $("#recap-bien").textContent = [v.type, place(v), v.delai]
       .filter(Boolean)
       .join(" · ");
+  }
+  /* "Rue les Trous 12, Barbençon", or the commune alone. */
+  function place(v) {
+    return [core.addressLine(v), core.clean(v.commune)].filter(Boolean).join(", ");
+  }
+
+  /* Address of the property: shown once the commune is given. The street
+     names of that commune are then suggested while typing; they come from a
+     file of the site itself, and any other answer stays accepted. */
+  const addressBox = $("#address-fields"),
+    streetList = $("#rues"),
+    streetHint = $("#hint-rue"),
+    knownCommunes = new Set(
+      [...document.querySelectorAll("#communes option")].map((o) => core.placeKey(o.value)),
+    );
+  let streetsRequest = null,
+    streetsFor = null;
+  function loadStreets() {
+    if (!streetsRequest)
+      streetsRequest = fetch("/rues.json", { credentials: "omit" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => (data && data.places && data.streets ? data : null))
+        .catch(() => {
+          streetsRequest = null;
+          return null;
+        });
+    return streetsRequest;
+  }
+  async function suggestStreets() {
+    const commune = core.clean(read("commune")),
+      id = core.placeKey(commune);
+    if (id === streetsFor) return;
+    streetsFor = id;
+    const data = knownCommunes.has(id) ? await loadStreets() : null;
+    if (id !== streetsFor) return; // the commune changed while the list was loading
+    const names = new Set();
+    for (const group of (data && data.places[id]) || [])
+      for (const name of data.streets[group] || []) names.add(name);
+    streetList.replaceChildren(
+      ...[...names]
+        .sort((a, b) => a.localeCompare(b, "fr"))
+        .map((name) => {
+          const option = document.createElement("option");
+          option.value = name;
+          return option;
+        }),
+    );
+    streetHint.textContent = names.size
+      ? `Les rues de ${commune} vous sont proposées pendant la saisie.`
+      : "";
+  }
+  /* `settled`: the visitor has left the field or picked a suggestion. While
+     typing, the address appears as soon as a proposed commune is recognised. */
+  function updateAddress(settled) {
+    const commune = core.clean(read("commune"));
+    if (!commune) addressBox.hidden = true;
+    else if (settled || knownCommunes.has(core.placeKey(commune))) addressBox.hidden = false;
+    if (!addressBox.hidden) suggestStreets();
   }
   function show(n, focus = true) {
     step = n;
@@ -253,7 +311,7 @@
       }
       if (response.ok && data && data.ok === true) {
         dirty = false;
-        $("#sent-recap").textContent = [v.type, v.commune, v.delai].join(" · ");
+        $("#sent-recap").textContent = [v.type, place(v), v.delai].join(" · ");
         $("#sent-callback").textContent = v.rappel
           ? `Votre préférence de rappel : ${v.rappel.toLowerCase()}. C’est une indication, pas un rendez-vous.`
           : "";
@@ -292,6 +350,8 @@
     e.preventDefault();
     if (busy) return;
     if (step === 1) await loadPhoneLibrary();
+    /* The street and the number are required: they are shown before being asked for. */
+    else updateAddress(true);
     const check = core.validate(values(), lib);
     if (!showErrors(check.errors, STEP_FIELDS[step])) return;
     if (step === 0) return show(1);
@@ -315,8 +375,10 @@
     if (name && $("#err-" + name) && !$("#err-" + name).hidden)
       setError(name, "");
     if (name === "telephone") updatePhoneHint();
+    if (name === "commune") updateAddress(false);
     $("#send-failure").hidden = true;
   });
+  field("commune").addEventListener("change", () => updateAddress(true));
   for (const b of document.querySelectorAll("[data-back]"))
     b.addEventListener("click", () => show(Number(b.dataset.back)));
   $("#use-mail").addEventListener("click", async () => {
@@ -359,5 +421,6 @@
   field("origine").value = /^[a-z0-9/_.-]{1,120}$/i.test(origine)
     ? origine
     : "/estimation/";
+  updateAddress(true);
   show(0, false);
 })();
