@@ -41,8 +41,8 @@
   };
   const MESSAGES = {
     commune: "Indiquez la commune du bien.",
-    rue: "Vérifiez le nom de la rue, ou laissez ce champ vide.",
-    numero: "Vérifiez le numéro, par exemple 12 ou 12A, ou laissez ce champ vide.",
+    rue: "Indiquez la rue du bien.",
+    numero: "Indiquez le numéro du bien, par exemple 12 ou 12A.",
     boite: "Vérifiez la boîte, par exemple 3 ou B, ou laissez ce champ vide.",
     type: "Choisissez le type de bien.",
     delai: "Choisissez votre calendrier.",
@@ -63,8 +63,9 @@
           .trim()
       : "";
   const NAME = /^[\p{L}][\p{L}\p{M}' ’.-]*$/u;
-  /* Address of the property, always optional: a street name as the address
-     register writes it, a house number (12, 12A, 12-14, 12 bis) and a box. */
+  /* Address of the property: a street name as the address register writes
+     it and a house number (12, 12A, 12-14, 12 bis), both required, then a
+     box, optional. */
   const STREET = /^[\p{L}\d][\p{L}\p{M}\d' ’".,()/-]*$/u;
   const NUMBER = /^\d[\p{L}\d ./-]*$/u;
   const BOX = /^[\p{L}\d][\p{L}\d ./-]*$/u;
@@ -141,8 +142,8 @@
     else value.commune = commune;
     for (const k of ["rue", "numero", "boite"]) {
       const v = text(k);
-      if (!v) continue;
-      if (v.length > LIMITS[k] || !ADDRESS[k].test(v)) errors[k] = MESSAGES[k];
+      if (!v && k === "boite") continue;
+      if (!v || v.length > LIMITS[k] || !ADDRESS[k].test(v)) errors[k] = MESSAGES[k];
       else value[k] = v;
     }
     for (const [k, list] of [

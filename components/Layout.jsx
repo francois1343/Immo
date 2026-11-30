@@ -1,4 +1,5 @@
-import parse from "html-react-parser";
+import { createElement } from "react";
+import parse, { attributesToProps } from "html-react-parser";
 
 /* A fragment written as HTML (content/ or data/), turned into React elements. */
 /* Attributes React names differently and the parser leaves as written. */
@@ -12,6 +13,21 @@ function replace(node) {
     }
 }
 export const Html = ({ children }) => parse(children, { replace });
+
+/* A fragment one of the site's own scripts rewrites in the browser (the
+   weather bar, public/meteo.js): its outer element keeps its attributes and
+   its inside is handed over as written. Like the content of the page, React
+   renders it once and leaves it alone, whatever the script changed before
+   React started. */
+const Live = ({ children }) => {
+  const __html = children.replace(/^\s*<[^>]*>/, "").replace(/<\/[\w-]+>\s*$/, "");
+  return parse(children, {
+    replace: (node) =>
+      node.type === "tag" && !node.parent
+        ? createElement(node.name, { ...attributesToProps(node.attribs), suppressHydrationWarning: true, dangerouslySetInnerHTML: { __html } })
+        : undefined,
+  });
+};
 
 const mainProps = ({ id, class: className }) => ({ id, className });
 
@@ -29,7 +45,7 @@ function SiteLayout({ page }) {
         Aller au contenu
       </a>
       {page.draft && <div className="draft">Aperçu de travail · contenu à valider avant diffusion</div>}
-      {page.skybar && <Html>{page.skybar}</Html>}
+      {page.skybar && <Live>{page.skybar}</Live>}
       <div className="shell">
         {page.topbar && <Html>{page.topbar}</Html>}
         <header className="top">

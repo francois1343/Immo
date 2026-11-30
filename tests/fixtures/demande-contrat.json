@@ -3,6 +3,8 @@
   "receivedAt": "2026-11-17T09:00:00.000Z",
   "status": "Nouvelle",
   "commune": "Beaumont",
+  "rue": "Rue du Moulin",
+  "numero": "7",
   "type": "Maison",
   "delai": "Dans les six mois",
   "prenom": "Camille",

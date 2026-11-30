@@ -350,6 +350,8 @@
     e.preventDefault();
     if (busy) return;
     if (step === 1) await loadPhoneLibrary();
+    /* The street and the number are required: they are shown before being asked for. */
+    else updateAddress(true);
     const check = core.validate(values(), lib);
     if (!showErrors(check.errors, STEP_FIELDS[step])) return;
     if (step === 0) return show(1);

@@ -20,6 +20,8 @@ const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8")
 
 const good = {
   commune: "Beaumont",
+  rue: "Rue du Moulin",
+  numero: "7",
   type: "Maison",
   delai: "Dans les six mois",
   prenom: "Camille",
@@ -75,7 +77,9 @@ test("each required field is checked and reported by name", () => {
   assert.deepEqual(Object.keys(r.errors).sort(), [
     "commune",
     "delai",
+    "numero",
     "prenom",
+    "rue",
     "telephone",
     "type",
   ]);
@@ -385,6 +389,8 @@ test("contract: the stored request is exactly the shape the cockpit expects", as
   });
   const r = await f.post({
     commune: "Beaumont",
+    rue: "Rue du Moulin",
+    numero: "7",
     type: "Maison",
     delai: "Dans les six mois",
     prenom: "Camille",
@@ -401,6 +407,8 @@ test("contract: the stored request is exactly the shape the cockpit expects", as
     "receivedAt",
     "status",
     "commune",
+    "rue",
+    "numero",
     "type",
     "delai",
     "prenom",
@@ -413,10 +421,16 @@ test("contract: the stored request is exactly the shape the cockpit expects", as
   ]);
 });
 
-/* Address of the property: optional, suggested from the official register. */
-test("the address of the property is optional, checked, and written on one line", () => {
+/* Address of the property: street and number required, box optional. */
+test("the street and the number are required, the box is optional, and the address is written on one line", () => {
   assert.equal(core.validate(good, lib).ok, true);
-  for (const k of ["rue", "numero", "boite"]) assert.equal(k in core.validate(good, lib).value, false, k);
+  assert.equal("boite" in core.validate(good, lib).value, false);
+  for (const k of ["rue", "numero"])
+    for (const empty of ["", "   ", undefined]) {
+      const r = core.validate({ ...good, [k]: empty }, lib);
+      assert.equal(r.ok, false, k);
+      assert.equal(r.errors[k], core.MESSAGES[k], k);
+    }
   const full = core.validate({ ...good, rue: "  Rue les   Trous ", numero: "12A", boite: "3" }, lib);
   assert.equal(full.ok, true);
   assert.deepEqual([full.value.rue, full.value.numero, full.value.boite], ["Rue les Trous", "12A", "3"]);
@@ -435,7 +449,7 @@ test("the address of the property is optional, checked, and written on one line"
     assert.equal(r.errors[k], core.MESSAGES[k], k + " " + v);
   }
   assert.ok(core.mailText(full.value).includes("Adresse : Rue les Trous 12A, bte 3"));
-  assert.ok(!core.mailText(core.validate(good, lib).value).includes("Adresse"));
+  assert.ok(core.mailText(core.validate(good, lib).value).includes("Adresse : Rue du Moulin 7\n"));
   const settings = mailSettings({ SMTP_PASSWORD: "x" });
   const record = { id: "12345678-aaaa", receivedAt: "2026-11-30T10:00:00Z", ...full.value };
   assert.ok(inquiryMail(record, settings).text.includes("Commune : Beaumont\nAdresse du bien : Rue les Trous 12A, bte 3\n"));
@@ -460,12 +474,15 @@ test("every commune of the form has its streets, and every street is an accepted
   assert.ok(data.source.includes("CC BY 4.0") && read("content/mentions-legales.html").includes("BeSt"));
   /* Only names: no number, no position. */
   assert.deepEqual(Object.keys(data), ["source", "updatedOn", "places", "streets"]);
-  /* The fields wait for the commune, and stay optional. */
+  /* The fields wait for the commune; only the box is optional. */
   assert.ok(html.includes('id="address-fields" hidden'));
   for (const name of ["rue", "numero", "boite"]) {
     const input = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
-    assert.ok(!/\brequired\b/.test(input) && input.includes(`err-${name}`), name);
+    assert.equal(/\brequired\b/.test(input), name !== "boite", name);
+    assert.ok(input.includes(`err-${name}`), name);
   }
+  assert.ok(html.includes('<label for="f-rue">Rue</label>') && html.includes('<label for="f-numero">Numéro</label>'));
+  assert.ok(html.includes('<label for="f-boite">Boîte <span class="optional">facultatif</span></label>'));
   assert.ok(read("scripts/build.cjs").includes('"rues.json"'));
-  assert.ok(read("content/politique-confidentialite.html").includes("l’adresse du bien"));
+  assert.ok(/la\s+commune, la rue, le numéro et le type du bien/.test(read("content/politique-confidentialite.html")));
 });
