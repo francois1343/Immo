@@ -7,6 +7,8 @@ import * as phoneLib from "libphonenumber-js";
 import { createInquiryHandler, memoryRateLimit } from "../../lib/inquiry-handler.mjs";
 import { mailSettings, mailConfigured, mailStore, transportOptions } from "../../lib/inquiry-mail.mjs";
 import { recaptchaSettings, recaptchaConfigured, recaptchaVerifier } from "../../lib/recaptcha.mjs";
+/* Written by scripts/prepare.cjs from data/estimation.json, before every build. */
+import prices from "../../public/estimation-prix.js";
 
 /* The handler reads the raw text itself, with its own size limit. */
 export const config = { api: { bodyParser: false } };
@@ -47,7 +49,7 @@ export default async function demande(req, res) {
         report: (reason) => console.warn("reCAPTCHA: request refused (" + reason + ")"),
       })
     : null;
-  const handle = createInquiryHandler({ store, rateLimit, verifyChallenge, phoneLib, allowedOrigin: origin });
+  const handle = createInquiryHandler({ store, rateLimit, verifyChallenge, phoneLib, prices, allowedOrigin: origin });
   const out = await handle({
     method: req.method,
     headers: req.headers,

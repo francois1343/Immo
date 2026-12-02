@@ -488,3 +488,25 @@ test("every commune of the form has its streets, and every street is an accepted
   assert.ok(read("scripts/build.cjs").includes('"rues.json"'));
   assert.ok(/la\s+commune, la rue, le numéro et le type du bien/.test(read("content/politique-confidentialite.html")));
 });
+
+test("the range is computed again by the server and written in Martin's e-mail; the page's own figure is ignored", async () => {
+  const prices = require("../scripts/estimate-prices.cjs").pricesTable();
+  const sent = [];
+  const settings = mailSettings({ SMTP_PASSWORD: "x" });
+  const store = mailStore({ transport: { sendMail: async (m) => sent.push(m) }, settings });
+  const f = fixture({ store, verifyChallenge: null, prices });
+  const details = { surface: "140 m²", terrain: "900", etat: "Bon état", peb: "C ou D", facades: "4 façades", garage: "Oui" };
+  assert.equal((await f.post({ ...good, ...details, estimation: { min: 1, max: 2 } })).status, 201);
+  const expected = core.estimate(core.validate({ ...good, ...details }, lib).value, prices);
+  assert.ok(expected && expected.min > 1000);
+  const text = sent[0].text;
+  assert.ok(text.includes("Caractéristiques : 140 m² habitables · terrain de 900 m² · Bon état · PEB C ou D · 4 façades · garage ou parking"), text);
+  assert.ok(text.includes("Fourchette indicative affichée : " + core.rangeText(expected)), text);
+  /* The visitor's prepared mail carries the same lines. */
+  const v = core.validate({ ...good, ...details }, lib).value;
+  assert.ok(core.mailText(v, expected).includes("Fourchette indicative affichée : " + core.rangeText(expected)));
+  /* Without characteristics, no range and no extra line. */
+  const g = fixture({ verifyChallenge: null, prices });
+  await g.post({ ...good, type: "Autre bien" });
+  assert.equal("estimation" in g.store.all()[0], false);
+});

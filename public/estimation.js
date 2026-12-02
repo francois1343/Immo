@@ -19,11 +19,16 @@
     result = $("#estimate-result"),
     submit = $("#estimate-submit"),
     phoneHint = $("#hint-telephone");
+  /* Step 1, the characteristics, asks what the chosen type needs; a garage
+     or another property goes straight to the contact step. */
   const STEP_FIELDS = [
     ["commune", "rue", "numero", "boite", "type", "delai"],
+    ["surface", "terrain", "etat", "peb", "facades", "garage"],
     ["prenom", "telephone", "email", "rappel", "message"],
   ];
-  const STEP_NAMES = ["Votre bien", "Vos coordonnées"];
+  const STEP_NAMES = ["Votre bien", "Ses caractéristiques", "Vos coordonnées"];
+  const prices = window.IMMO_PRICES || null;
+  const route = () => (core.detailsFor(read("type")).length ? [0, 1, 2] : [0, 2]);
   let step = 0,
     dirty = false,
     busy = false,
@@ -35,7 +40,8 @@
   document.body.dataset.inquiryMode = endpoint ? "api" : "mail";
   for (const el of document.querySelectorAll("[data-when]"))
     el.hidden = el.dataset.when !== document.body.dataset.inquiryMode;
-  submit.textContent = endpoint ? "Envoyer ma demande" : "Préparer mon message";
+  const SUBMIT = "Voir ma fourchette de prix";
+  submit.textContent = SUBMIT;
 
   const field = (name) => form.elements[name];
   const read = (name) => {
@@ -101,10 +107,21 @@
   }
 
   function recap() {
-    const v = values();
-    $("#recap-bien").textContent = [v.type, place(v), v.delai]
+    const v = values(),
+      check = core.validate(v, lib);
+    const text = [v.type, step === 2 ? core.detailsLine(check.value) : "", place(v), v.delai]
       .filter(Boolean)
       .join(" · ");
+    for (const el of document.querySelectorAll(".recap-bien")) el.textContent = text;
+  }
+  /* Only the characteristics of the chosen type are shown and sent. */
+  function showDetails() {
+    const type = read("type");
+    for (const el of steps[1].querySelectorAll("[data-for]")) {
+      const on = el.dataset.for.split(" ").includes(type);
+      el.hidden = !on;
+      for (const input of el.querySelectorAll("input")) input.disabled = !on;
+    }
   }
   /* "Rue les Trous 12, Barbençon", or the commune alone. */
   function place(v) {
@@ -164,21 +181,26 @@
     else if (settled || knownCommunes.has(core.placeKey(commune))) addressBox.hidden = false;
     if (!addressBox.hidden) suggestStreets();
   }
+  const bar = document.querySelectorAll(".estimate-bar span");
   function show(n, focus = true) {
     step = n;
+    showDetails();
     steps.forEach((g, i) => {
       g.hidden = i !== n;
       g.disabled = i !== n;
     });
     form.hidden = false;
     result.hidden = true;
-    progress.textContent = `Étape ${n + 1} sur 2 · ${STEP_NAMES[n]}`;
-    progress.dataset.step = String(n + 1);
+    const path = route(),
+      at = path.indexOf(n);
+    progress.textContent = `Étape ${at + 1} sur ${path.length} · ${STEP_NAMES[n]}`;
+    progress.dataset.step = String(at + 1);
+    bar[2].hidden = path.length === 2;
     status.textContent = "";
     // The status line sits just above the main button of the visible step.
     steps[n].querySelector(".estimate-actions, .estimate-main").before(status);
-    if (n === 1) {
-      recap();
+    if (n > 0) recap();
+    if (n === 2) {
       loadPhoneLibrary().then(updatePhoneHint);
       loadCaptcha();
     }
@@ -195,7 +217,7 @@
       panel.hidden = panel.dataset.result !== name;
     progress.textContent =
       name === "sent" ? "Demande envoyée" : "Message prêt à envoyer";
-    progress.dataset.step = "3";
+    progress.dataset.step = "4";
     const heading = result.querySelector(`[data-result="${name}"] h2`);
     heading.tabIndex = -1;
     heading.focus();
@@ -213,8 +235,22 @@
       : "Numéro belge ou français.";
   }
 
+  /* The range, from the answers and the prices of the commune. */
+  function showRange(v) {
+    const range = core.estimate(v, prices);
+    $("#estimate-range").hidden = !range;
+    $("#range-later").hidden = Boolean(range);
+    if (range) {
+      $("#range-value").textContent = core.rangeText(range);
+      $("#range-note").textContent =
+        v.type === "Garage"
+          ? `Prix habituels d’un garage dans la région (${range.source}). Martin vous confirme la valeur du vôtre lors de son appel.`
+          : `Calculée à partir des prix de vente relevés à ${range.commune} (${range.source}), ajustés selon les caractéristiques que vous avez indiquées. Martin l’affine en visitant le bien : finitions, orientation, environnement.`;
+    }
+    return range;
+  }
   function mailPanel(v) {
-    const text = core.mailText(v);
+    const text = core.mailText(v, showRange(v));
     $("#message-preview").textContent = text;
     $("#send-mail").href =
       "mailto:martin.s@connexionimmo.be?subject=" +
@@ -311,7 +347,8 @@
       }
       if (response.ok && data && data.ok === true) {
         dirty = false;
-        $("#sent-recap").textContent = [v.type, place(v), v.delai].join(" · ");
+        showRange(v);
+        $("#sent-recap").textContent = [v.type, core.detailsLine(v), place(v), v.delai].filter(Boolean).join(" · ");
         $("#sent-callback").textContent = v.rappel
           ? `Votre préférence de rappel : ${v.rappel.toLowerCase()}. C’est une indication, pas un rendez-vous.`
           : "";
@@ -320,8 +357,8 @@
       }
       if (response.status === 422 && data && data.errors) {
         const names = STEP_FIELDS.flat();
-        const firstStep = STEP_FIELDS[0].some((n) => data.errors[n]) ? 0 : 1;
-        if (firstStep !== step) show(firstStep, false);
+        const firstStep = STEP_FIELDS.findIndex((list) => list.some((n) => data.errors[n]));
+        if (firstStep >= 0 && firstStep !== step) show(firstStep, false);
         showErrors(data.errors, names);
         return;
       }
@@ -342,19 +379,19 @@
       clearTimeout(timer);
       busy = false;
       submit.disabled = false;
-      submit.textContent = "Envoyer ma demande";
+      submit.textContent = SUBMIT;
     }
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (busy) return;
-    if (step === 1) await loadPhoneLibrary();
+    if (step === 2) await loadPhoneLibrary();
     /* The street and the number are required: they are shown before being asked for. */
-    else updateAddress(true);
-    const check = core.validate(values(), lib);
+    else if (step === 0) updateAddress(true);
+    const check = core.validate(values(), lib, { details: true });
     if (!showErrors(check.errors, STEP_FIELDS[step])) return;
-    if (step === 0) return show(1);
+    if (step < 2) return show(route()[route().indexOf(step) + 1]);
     if (!endpoint) {
       dirty = false;
       return mailPanel(check.value);
@@ -376,6 +413,7 @@
       setError(name, "");
     if (name === "telephone") updatePhoneHint();
     if (name === "commune") updateAddress(false);
+    if (!steps[step].querySelector(".field-error:not([hidden])")) status.textContent = "";
     $("#send-failure").hidden = true;
   });
   field("commune").addEventListener("change", () => updateAddress(true));
@@ -383,8 +421,8 @@
     b.addEventListener("click", () => show(Number(b.dataset.back)));
   $("#use-mail").addEventListener("click", async () => {
     await loadPhoneLibrary();
-    const check = core.validate(values(), lib);
-    if (showErrors(check.errors, STEP_FIELDS[1])) mailPanel(check.value);
+    const check = core.validate(values(), lib, { details: true });
+    if (showErrors(check.errors, STEP_FIELDS[2])) mailPanel(check.value);
   });
   $("#copy-message").addEventListener("click", async () => {
     const preview = $("#message-preview"),

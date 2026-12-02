@@ -8,7 +8,7 @@
     <title>Préparer votre demande d’estimation | Martin Snauwaert</title>
     <meta
       name="description"
-      content="Préparez votre demande d’échange immobilier en deux étapes, puis envoyez-la à Martin depuis votre messagerie."
+      content="Décrivez votre bien en trois étapes et découvrez sa fourchette de prix indicative, calculée à partir des ventes de votre commune."
     />
     <link rel="icon" href="/assets/favicon-32.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/estimation.css" />
     <script src="/inquiry-config.js" defer></script>
     <script src="/inquiry-core.js" defer></script>
+    <script src="/estimation-prix.js" defer></script>
     <script src="/estimation.js" defer></script>
     <script src="/site.js" defer></script>
     <script src="/meteo.js" defer></script>
@@ -57,12 +58,12 @@
       <section class="page-intro">
         <p class="eyebrow">Votre projet · premier échange</p>
         <h1>Commençons par <span class="serif">votre bien.</span></h1>
-        <p class="intro">Deux étapes, moins d’une minute. Aucun document à fournir.</p>
+        <p class="intro">Trois étapes, environ une minute. Votre fourchette de prix indicative s’affiche à la fin.</p>
       </section>
       <div class="form-layout">
         <section class="form-card estimate" aria-label="Demande d’estimation">
-          <p class="estimate-progress" id="estimate-progress" role="status" data-step="1">Étape 1 sur 2 · Votre bien</p>
-          <div class="estimate-bar" aria-hidden="true"><span></span><span></span></div>
+          <p class="estimate-progress" id="estimate-progress" role="status" data-step="1">Étape 1 sur 3 · Votre bien</p>
+          <div class="estimate-bar" aria-hidden="true"><span></span><span></span><span></span></div>
           <form id="estimate-form" novalidate>
             <input type="hidden" name="origine" value="/estimation/" />
             <div class="estimate-hp" aria-hidden="true">
@@ -103,6 +104,7 @@
                   <label class="chip"><input type="radio" name="type" value="Maison" required /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" /></svg><span>Maison</span></label>
                   <label class="chip"><input type="radio" name="type" value="Appartement" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5v-17h14v17M3 20.5h18M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M9 15.5h2M13 15.5h2" /></svg><span>Appartement</span></label>
                   <label class="chip"><input type="radio" name="type" value="Terrain" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18M5 18.5l3-6 3 3 4-8 4 11M17 6.5h.01" /></svg><span>Terrain</span></label>
+                  <label class="chip"><input type="radio" name="type" value="Garage" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V9l9-5 9 5v11.5M6.5 20.5v-8h11v8M6.5 15h11M6.5 17.5h11" /></svg><span>Garage</span></label>
                   <label class="chip"><input type="radio" name="type" value="Autre bien" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5v-11l8-5 8 5v11M4 20.5h16M9 20.5v-6h6v6" /></svg><span>Autre bien</span></label>
                 </div>
                 <p class="field-error" id="err-type" hidden></p>
@@ -120,8 +122,61 @@
               <button class="button estimate-main" type="submit">Continuer</button>
             </fieldset>
             <fieldset data-step="1" hidden disabled>
+              <legend>Votre bien en quelques chiffres</legend>
+              <p class="estimate-recap"><span class="recap-bien"></span> <button type="button" class="link-button" data-back="0">← Modifier</button></p>
+              <div class="field" data-field data-for="Maison Appartement">
+                <label for="f-surface">Surface habitable (m²)</label>
+                <input id="f-surface" name="surface" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="12" aria-describedby="hint-surface err-surface" placeholder="Ex. 140" />
+                <p class="field-hint" id="hint-surface">Une approximation suffit.</p>
+                <p class="field-error" id="err-surface" hidden></p>
+              </div>
+              <div class="field" data-field data-for="Maison Terrain">
+                <label for="f-terrain">Surface du terrain (m²) <span class="optional" data-for="Maison">facultatif</span></label>
+                <input id="f-terrain" name="terrain" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="12" aria-describedby="hint-terrain err-terrain" placeholder="Ex. 600" />
+                <p class="field-hint" id="hint-terrain">La surface figure sur l’acte ou sur l’extrait cadastral.</p>
+                <p class="field-error" id="err-terrain" hidden></p>
+              </div>
+              <fieldset class="choice" data-field data-for="Maison Appartement" aria-describedby="err-etat">
+                <legend>État général</legend>
+                <div class="chips chips-3">
+                  <label class="chip"><input type="radio" name="etat" value="À rénover" /><span>À rénover</span></label>
+                  <label class="chip"><input type="radio" name="etat" value="Bon état" /><span>Bon état</span></label>
+                  <label class="chip"><input type="radio" name="etat" value="Rénové ou récent" /><span>Rénové ou récent</span></label>
+                </div>
+                <p class="field-error" id="err-etat" hidden></p>
+              </fieldset>
+              <fieldset class="choice" data-field data-for="Maison Appartement" aria-describedby="err-peb">
+                <legend>Certificat PEB <span class="optional">facultatif</span></legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="peb" value="A ou B" /><span>A ou B</span></label>
+                  <label class="chip"><input type="radio" name="peb" value="C ou D" /><span>C ou D</span></label>
+                  <label class="chip"><input type="radio" name="peb" value="E, F ou G" /><span>E, F ou G</span></label>
+                  <label class="chip"><input type="radio" name="peb" value="Je ne sais pas" /><span>Je ne sais pas</span></label>
+                </div>
+                <p class="field-error" id="err-peb" hidden></p>
+              </fieldset>
+              <fieldset class="choice" data-field data-for="Maison" aria-describedby="err-facades">
+                <legend>Façades <span class="optional">facultatif</span></legend>
+                <div class="chips chips-3">
+                  <label class="chip"><input type="radio" name="facades" value="2 façades" /><span>2 façades</span></label>
+                  <label class="chip"><input type="radio" name="facades" value="3 façades" /><span>3 façades</span></label>
+                  <label class="chip"><input type="radio" name="facades" value="4 façades" /><span>4 façades</span></label>
+                </div>
+                <p class="field-error" id="err-facades" hidden></p>
+              </fieldset>
+              <fieldset class="choice" data-field data-for="Maison Appartement" aria-describedby="err-garage">
+                <legend>Garage ou emplacement de parking <span class="optional">facultatif</span></legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="garage" value="Oui" /><span>Oui</span></label>
+                  <label class="chip"><input type="radio" name="garage" value="Non" /><span>Non</span></label>
+                </div>
+                <p class="field-error" id="err-garage" hidden></p>
+              </fieldset>
+              <button class="button estimate-main" type="submit">Continuer</button>
+            </fieldset>
+            <fieldset data-step="2" hidden disabled>
               <legend>Vos coordonnées</legend>
-              <p class="estimate-recap"><span id="recap-bien"></span> <button type="button" class="link-button" data-back="0">← Modifier</button></p>
+              <p class="estimate-recap"><span class="recap-bien"></span> <button type="button" class="link-button" data-back="0">← Modifier</button></p>
               <div class="field" data-field>
                 <label for="f-prenom">Prénom</label>
                 <input id="f-prenom" name="prenom" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60" required aria-describedby="err-prenom" />
@@ -163,7 +218,7 @@
                 </div>
               </div>
               <div class="actions estimate-actions">
-                <button class="button estimate-main" type="submit" id="estimate-submit">Préparer mon message</button>
+                <button class="button estimate-main" type="submit" id="estimate-submit">Voir ma fourchette de prix</button>
               </div>
               <p class="quiet" data-when="mail">Rien n’est envoyé par ce site : vous relisez votre message, puis vous l’envoyez depuis votre messagerie. <a href="/politique-confidentialite.html">Vos données</a>.</p>
               <p class="quiet" data-when="api" hidden>Votre demande est transmise à Martin Snauwaert pour vous rappeler au sujet de votre bien. Aucune inscription à une newsletter. <a href="/politique-confidentialite.html">Vos données</a>.</p>
@@ -172,6 +227,12 @@
             <p class="error" id="form-status" role="status" aria-live="polite"></p>
           </form>
           <div id="estimate-result" hidden>
+            <section class="estimate-range" id="estimate-range" aria-labelledby="range-title" hidden>
+              <p class="estimate-range-label" id="range-title">Votre fourchette de prix indicative</p>
+              <p class="estimate-range-value" id="range-value"></p>
+              <p class="estimate-range-note" id="range-note"></p>
+            </section>
+            <p class="estimate-range-later" id="range-later" hidden>Martin prépare l’estimation de votre bien et vous la présente lors de son appel.</p>
             <section data-result="mail" hidden>
               <h2>Votre message est prêt</h2>
               <p class="quiet">Il n’est pas encore envoyé. Votre messagerie s’ouvrira avec ce texte : vous pourrez le modifier puis l’envoyer.</p>
@@ -181,14 +242,14 @@
                 <button class="button secondary" id="copy-message" type="button">Copier le message</button>
               </div>
               <p class="quiet" id="mail-status" role="status" aria-live="polite"></p>
-              <p><button class="link-button" type="button" data-back="1">Modifier mes réponses</button></p>
+              <p><button class="link-button" type="button" data-back="2">Modifier mes réponses</button></p>
               <p class="quiet">Si aucune messagerie ne s’ouvre : copiez le texte et adressez-le à <a href="mailto:martin.s@connexionimmo.be">martin.s@connexionimmo.be</a>, ou appelez le <a href="tel:+32493057184">0493 05 71 84</a>.</p>
             </section>
             <section data-result="sent" hidden>
               <svg class="estimate-check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><path d="m15 24.5 6.5 6.5L34 18" /></svg>
               <h2>Votre demande est envoyée</h2>
               <p id="sent-recap" class="estimate-recap"></p>
-              <p>Martin vous rappellera au numéro indiqué pour parler de votre bien.</p>
+              <p>Martin vous rappellera au numéro indiqué pour affiner cette estimation avec vous.</p>
               <p class="quiet" id="sent-callback"></p>
               <a class="button secondary" href="/preparer-ma-vente/">Les premières étapes d’une vente</a>
             </section>
@@ -198,7 +259,7 @@
         <aside class="aside">
           <img src="/assets/ms.jpg" width="1000" height="776" alt="Martin Snauwaert" />
           <h2>Un échange, puis la suite.</h2>
-          <p>Votre demande permet de préciser le bien et votre calendrier. Une estimation nécessite ensuite d’examiner les informations utiles avec Martin.</p>
+          <p>La fourchette affichée part des prix de vente relevés dans votre commune, ajustés selon la surface, l’état et le PEB que vous indiquez. Martin l’affine ensuite en visitant le bien.</p>
           <p>Vous n’avez pas encore tous les documents ? Vous pouvez déjà poser vos questions.</p>
           <a href="/preparer-ma-vente/">Les premières étapes d’une vente ↗</a>
         </aside>

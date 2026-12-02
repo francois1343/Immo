@@ -1,4 +1,4 @@
-const CACHE = "martin-immo-v16";
+const CACHE = "martin-immo-v17";
 const FILES = [
   "/",
   "/index.html",
@@ -9,6 +9,7 @@ const FILES = [
   "/estimation.js",
   "/inquiry-core.js",
   "/inquiry-config.js",
+  "/estimation-prix.js",
   "/fonts.css",
   "/manifest.webmanifest",
   "/assets/icon-192.png",
