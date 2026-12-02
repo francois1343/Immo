@@ -6,7 +6,7 @@
   else root.ImmoInquiry = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const TYPES = ["Maison", "Appartement", "Terrain", "Autre bien"];
+  const TYPES = ["Maison", "Appartement", "Terrain", "Garage", "Autre bien"];
   const DELAYS = [
     "Dès que possible",
     "Dans les six mois",
@@ -14,6 +14,28 @@
     "Je me renseigne",
   ];
   const CALLBACKS = ["Matin", "Après-midi", "Soirée", "Peu importe"];
+  /* Characteristics of the property, asked according to its type. They
+     feed the indicative price range (`estimate` below). */
+  const DETAILS = {
+    etat: ["À rénover", "Bon état", "Rénové ou récent"],
+    peb: ["A ou B", "C ou D", "E, F ou G", "Je ne sais pas"],
+    facades: ["2 façades", "3 façades", "4 façades"],
+    garage: ["Oui", "Non"],
+  };
+  const ASKED = {
+    Maison: ["surface", "terrain", "etat", "peb", "facades", "garage"],
+    Appartement: ["surface", "etat", "peb", "garage"],
+    Terrain: ["terrain"],
+  };
+  /* Needed by the page to compute the range. The server accepts a request
+     without them: the record then keeps the shape shared with the cockpit. */
+  const NEEDED = {
+    Maison: ["surface", "etat"],
+    Appartement: ["surface", "etat"],
+    Terrain: ["terrain"],
+  };
+  const AREAS = { surface: [10, 2000], terrain: [10, 500000] };
+  const detailsFor = (type) => ASKED[type] || [];
   const FIELDS = [
     "commune",
     "rue",
@@ -21,6 +43,12 @@
     "boite",
     "type",
     "delai",
+    "surface",
+    "terrain",
+    "etat",
+    "peb",
+    "facades",
+    "garage",
     "prenom",
     "telephone",
     "email",
@@ -51,6 +79,12 @@
       "Vérifiez le numéro : nous acceptons les numéros belges et français, par exemple 0493 12 34 56.",
     email: "Vérifiez l’adresse e-mail, ou laissez ce champ vide.",
     rappel: "Choisissez une préférence de rappel proposée.",
+    surface: "Indiquez la surface habitable en m², par exemple 140.",
+    terrain: "Indiquez la surface du terrain en m², par exemple 600.",
+    etat: "Choisissez l’état général du bien.",
+    peb: "Choisissez une classe PEB proposée.",
+    facades: "Choisissez le nombre de façades.",
+    garage: "Indiquez s’il y a un garage ou un emplacement de parking.",
     message: "Votre précision est trop longue (300 caractères au maximum).",
     origine: "Origine non reconnue.",
   };
@@ -129,9 +163,20 @@
     return null;
   }
 
+  /* "140", "140 m²", "1 200", "1.200" → a whole number of m², or NaN. */
+  function area(raw) {
+    const t = clean(String(raw ?? ""))
+      .replace(/\s*m(²|2)\s*$/i, "")
+      .replace(/[\s  ]/g, "")
+      .replace(/\.(?=\d{3}(\D|$))/g, "");
+    if (!/^\d{1,6}([.,]\d{1,2})?$/.test(t)) return NaN;
+    return Math.round(Number(t.replace(",", ".")));
+  }
+
   /* Returns {ok, value, errors}. `value` holds only known, normalised fields;
-     anything else in the input is dropped. */
-  function validate(input, lib) {
+     anything else in the input is dropped. `details: true` (the page) also
+     requires the characteristics the price range needs. */
+  function validate(input, lib, { details = false } = {}) {
     const src = input && typeof input === "object" ? input : {};
     const errors = {},
       value = {};
@@ -151,6 +196,20 @@
       ["delai", DELAYS],
     ]) {
       if (list.includes(src[k])) value[k] = src[k];
+      else errors[k] = MESSAGES[k];
+    }
+    const needed = details ? NEEDED[value.type] || [] : [];
+    for (const k of detailsFor(value.type)) {
+      const raw = src[k] === undefined || src[k] === null ? "" : src[k];
+      if (raw === "") {
+        if (needed.includes(k)) errors[k] = MESSAGES[k];
+        continue;
+      }
+      if (AREAS[k]) {
+        const n = area(raw);
+        if (n >= AREAS[k][0] && n <= AREAS[k][1]) value[k] = n;
+        else errors[k] = MESSAGES[k];
+      } else if (DETAILS[k].includes(raw)) value[k] = raw;
       else errors[k] = MESSAGES[k];
     }
     const prenom = text("prenom");
@@ -186,15 +245,75 @@
     return { ok: Object.keys(errors).length === 0, value, errors };
   }
 
+  /* Indicative price range of a validated request.
+     `table`: written by scripts/estimate-prices.cjs from data/estimation.json
+     (public/estimation-prix.js). Price per m² of the commune, times the
+     coefficients of the answers, then ± the margin, rounded to the step.
+     Returns {min, max, commune, source} or null when the commune, the type
+     or a needed answer is missing. */
+  function estimate(v, table) {
+    if (!v || !table || table.active !== true) return null;
+    const id = table.places && table.places[placeKey(v.commune)];
+    const c = id && table.communes[id];
+    if (!c) return null;
+    const k = table.coefficients,
+      coef = (name) => (k[name] && k[name][v[name]]) || 1;
+    const quality = coef("etat") * coef("peb");
+    const extras = v.garage === "Oui" ? table.garage.value : 0;
+    let value = 0;
+    if (v.type === "Maison" && v.surface && v.etat) {
+      const plot = table.plot,
+        garden = Math.max(0, Math.min(v.terrain || 0, plot.countedUpTo) - plot.typical);
+      value = v.surface * c.maison * quality * coef("facades") + garden * c.terrain * plot.gardenShare + extras;
+    } else if (v.type === "Appartement" && v.surface && v.etat) {
+      value = v.surface * c.appartement * quality + extras;
+    } else if (v.type === "Terrain" && v.terrain) {
+      const plot = table.plot,
+        buildable = Math.min(v.terrain, plot.buildable);
+      value = buildable * c.terrain + (v.terrain - buildable) * plot.beyondPrice;
+    } else if (v.type === "Garage") {
+      return { min: table.garage.min, max: table.garage.max, commune: c.name, source: table.source };
+    } else return null;
+    const step = table.rounding,
+      round = (x) => Math.round(x / step) * step,
+      margin = (table.marginByType && table.marginByType[v.type]) || table.margin;
+    return {
+      min: round(value * (1 - margin)),
+      max: round(value * (1 + margin)),
+      commune: c.name,
+      source: table.source,
+    };
+  }
+  /* "172 000 € – 210 000 €", with the same spaces on every device. */
+  const thousands = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const euros = (n) => thousands(n) + " €";
+  const rangeText = (r) => (r ? `${euros(r.min)} – ${euros(r.max)}` : "");
+  /* "140 m² habitables · terrain de 600 m² · Bon état · PEB C ou D · …" */
+  function detailsLine(v) {
+    const src = v && typeof v === "object" ? v : {};
+    return [
+      src.surface ? `${thousands(src.surface)} m² habitables` : "",
+      src.terrain ? `terrain de ${thousands(src.terrain)} m²` : "",
+      src.etat || "",
+      src.peb && src.peb !== "Je ne sais pas" ? "PEB " + src.peb : "",
+      src.facades || "",
+      src.garage === "Oui" ? "garage ou parking" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
+
   /* The text a visitor can send from their own mail app when no reception
-     service is connected, or when it fails. */
-  function mailText(v) {
+     service is connected, or when it fails. `range`: the range shown. */
+  function mailText(v, range) {
     return [
       "Bonjour Martin,",
       "",
       `Je souhaite échanger au sujet d’un bien à ${v.commune}.`,
       addressLine(v) ? `Adresse : ${addressLine(v)}` : null,
       `Type : ${v.type}`,
+      detailsLine(v) ? `Caractéristiques : ${detailsLine(v)}` : null,
+      range ? `Fourchette indicative affichée : ${rangeText(range)}` : null,
       `Calendrier : ${v.delai}`,
       `Prénom : ${v.prenom}`,
       `Téléphone : ${v.telephone}`,
@@ -212,14 +331,19 @@
     TYPES,
     DELAYS,
     CALLBACKS,
+    DETAILS,
     FIELDS,
     LIMITS,
     MESSAGES,
     clean,
     placeKey,
     addressLine,
+    detailsFor,
+    detailsLine,
     parsePhone,
     validate,
+    estimate,
+    rangeText,
     mailText,
   };
 });

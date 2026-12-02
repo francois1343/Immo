@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "updatedOn": "2026-12-02",
+  "active": true,
+  "about": "Fourchette de prix indicative du formulaire d’estimation. Prix au m² par commune, multipliés par la surface puis par les coefficients des réponses (état, PEB, façades), ± la marge, arrondis au millier. Chaque prix porte ses sources ; Martin peut corriger toute valeur ici, sans toucher au code. active: false retire la fourchette du site.",
+  "sourceLabel": "ventes 2025 Statbel et immolytics, estimations Immoweb",
+  "fields": {
+    "maison": "€ par m² habitable d’une maison. Moyenne des prix immolytics 2025 (ventes Statbel ÷ surface des certificats PEB, maisons 2-3 façades et 4 façades) et de l’estimation Immoweb de la commune quand elle existe.",
+    "appartement": "€ par m² d’un appartement. Estimation Immoweb de la commune ; à défaut, celle de l’arrondissement ou des communes voisines (voir note).",
+    "terrain": "€ par m² de terrain à bâtir. Statbel ne publie plus ce prix depuis 2015 : valeur régionale tirée des annonces, à confirmer par Martin."
+  },
+  "margin": 0.1,
+  "marginByType": { "Terrain": 0.2 },
+  "rounding": 1000,
+  "coefficients": {
+    "etat": { "À rénover": 0.82, "Bon état": 1, "Rénové ou récent": 1.15 },
+    "peb": { "A ou B": 1.08, "C ou D": 1, "E, F ou G": 0.9, "Je ne sais pas": 1 },
+    "facades": { "2 façades": 0.92, "3 façades": 1, "4 façades": 1.08 }
+  },
+  "plot": {
+    "typical": 800,
+    "countedUpTo": 5000,
+    "gardenShare": 0.1,
+    "buildable": 1500,
+    "beyondPrice": 4,
+    "note": "Maison : le prix au m² comprend un terrain courant (typical, en m²) ; le surplus jusqu’à countedUpTo est compté à gardenShare du prix du terrain à bâtir. Terrain : les buildable premiers m² au prix du terrain à bâtir, le reste au prix d’une terre agricole wallonne (39 216 €/ha en 2024, Observatoire du foncier agricole).",
+    "sources": ["https://agriculture.wallonie.be/files/accueil/ruralit%c3%a9/froncier/Observatoire%20du%20foncier%20agricole/Rapport_OFA-2025.pdf"]
+  },
+  "garage": {
+    "value": 12000,
+    "min": 12000,
+    "max": 20000,
+    "note": "Garage vendu seul : fourchette régionale. value : supplément d’une maison ou d’un appartement avec garage ou parking. Aucune statistique récente : annonce de Couvin (15 700 € HTVA) et moyenne wallonne des notaires 2019 (21 864 €).",
+    "sources": [
+      "https://www.immoweb.be/fr/annonce/garage-ferme/a-vendre/couvin/5660/21801814",
+      "https://www.dhnet.be/conso/consommation/2019/08/21/57700-euros-le-prix-moyen-pour-un-garage-a-knokke-heist-A72PIVYRRZAUXIASMB6VR5DSCE/"
+    ]
+  },
+  "communes": {
+    "beaumont": {
+      "maison": { "value": 1020, "date": "2025", "note": "immolytics 670 (2-3 façades) et 1 370 (4 façades)", "sources": ["https://www.immolytics.be/fr/prix-immobilier/beaumont"] },
+      "appartement": { "value": 1950, "date": "2025-08-01", "note": "arrondissement de Thuin, Immoweb", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "froidchapelle": {
+      "maison": { "value": 990, "date": "2025", "note": "immolytics 890 (4 façades), Immoweb 1 097", "sources": ["https://www.immolytics.be/fr/prix-immobilier/froidchapelle", "https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/froidchapelle-409"] },
+      "appartement": { "value": 1940, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/froidchapelle-409"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "sivry-rance": {
+      "maison": { "value": 1280, "date": "2025", "note": "immolytics 1 280 (4 façades)", "sources": ["https://www.immolytics.be/fr/prix-immobilier/sivry-rance"] },
+      "appartement": { "value": 1950, "date": "2025-08-01", "note": "arrondissement de Thuin, Immoweb", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "chimay": {
+      "maison": { "value": 1100, "date": "2025", "note": "immolytics 1 240 et 1 110, Immoweb 1 032", "sources": ["https://www.immolytics.be/fr/prix-immobilier/chimay", "https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/chimay-407"] },
+      "appartement": { "value": 2090, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/chimay-407"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "thuin": {
+      "maison": { "value": 1490, "date": "2025", "note": "immolytics 1 330 et 1 650", "sources": ["https://www.immolytics.be/fr/prix-immobilier/thuin"] },
+      "appartement": { "value": 1890, "date": "2025", "note": "immolytics", "sources": ["https://www.immolytics.be/fr/prix-immobilier/thuin"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "ham-sur-heure-nalinnes": {
+      "maison": { "value": 1540, "date": "2025", "note": "immolytics 1 360 et 1 690, Immoweb 1 547", "sources": ["https://www.immolytics.be/fr/prix-immobilier/ham-sur-heure-nalinnes", "https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/ham-sur-heure-414"] },
+      "appartement": { "value": 2040, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/thuin-41/ham-sur-heure-414"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "walcourt": {
+      "maison": { "value": 1370, "date": "2025", "note": "immolytics 1 020 et 1 600, Immoweb 1 432", "sources": ["https://www.immolytics.be/fr/prix-immobilier/walcourt", "https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/walcourt-638"] },
+      "appartement": { "value": 1760, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/walcourt-638"] },
+      "terrain": { "value": 40, "date": "2026-12", "note": "annonces de Walcourt et Philippeville, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain-a-batir/a-vendre/walcourt/5650"] }
+    },
+    "cerfontaine": {
+      "maison": { "value": 1100, "date": "2025", "note": "immolytics 770 et 1 180, Immoweb 1 219", "sources": ["https://www.immolytics.be/fr/prix-immobilier/cerfontaine", "https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/cerfontaine-633"] },
+      "appartement": { "value": 1980, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/cerfontaine-633"] },
+      "terrain": { "value": 40, "date": "2026-12", "note": "annonces de Walcourt et Philippeville, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain-a-batir/a-vendre/walcourt/5650"] }
+    },
+    "philippeville": {
+      "maison": { "value": 1250, "date": "2025", "note": "immolytics 1 190 et 1 310", "sources": ["https://www.immolytics.be/fr/prix-immobilier/philippeville"] },
+      "appartement": { "value": 1840, "date": "2025-08-01", "note": "médiane de Walcourt, Cerfontaine et Couvin (Immoweb)", "sources": ["https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/walcourt-638", "https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/cerfontaine-633", "https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/couvin-634"] },
+      "terrain": { "value": 40, "date": "2026-12", "note": "annonces de Walcourt et Philippeville, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain-a-batir/a-vendre/walcourt/5650"] }
+    },
+    "couvin": {
+      "maison": { "value": 1120, "date": "2025", "note": "immolytics 1 050 et 1 110, Immoweb 1 165 (novembre 2024)", "sources": ["https://www.immolytics.be/fr/prix-immobilier/couvin", "https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/couvin-634"] },
+      "appartement": { "value": 1840, "date": "2024-11", "sources": ["https://price.immoweb.be/en/region-wallonne-4/namur-14/philippeville-58/couvin-634"] },
+      "terrain": { "value": 40, "date": "2026-12", "note": "annonces de Walcourt et Philippeville, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain-a-batir/a-vendre/walcourt/5650"] }
+    },
+    "merbes-le-chateau": {
+      "maison": { "value": 1080, "date": "2025", "note": "immolytics 1 080 (2-3 façades)", "sources": ["https://www.immolytics.be/fr/prix-immobilier/merbes-le-chateau"] },
+      "appartement": { "value": 1950, "date": "2025-08-01", "note": "arrondissement de Thuin, Immoweb", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "erquelinnes": {
+      "maison": { "value": 1130, "date": "2025", "note": "immolytics 900 et 1 360", "sources": ["https://www.immolytics.be/fr/prix-immobilier/erquelinnes"] },
+      "appartement": { "value": 1950, "date": "2025-08-01", "note": "arrondissement de Thuin, Immoweb", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    },
+    "montigny-le-tilleul": {
+      "maison": { "value": 1680, "date": "2025", "note": "immolytics 1 760 et 1 800, Immoweb 1 587", "sources": ["https://www.immolytics.be/fr/prix-immobilier/montigny-le-tilleul", "https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38/montigny-le-tilleul-382"] },
+      "appartement": { "value": 1930, "date": "2025-08-01", "sources": ["https://price.immoweb.be/en/region-wallonne-4/hainaut-10/charleroi-38/montigny-le-tilleul-382"] },
+      "terrain": { "value": 45, "date": "2026-12", "note": "annonces de l’arrondissement de Thuin, à confirmer", "sources": ["https://www.immoweb.be/fr/recherche/terrain/a-vendre/thuin/arrondissement"] }
+    }
+  }
+}

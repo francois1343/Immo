@@ -8,7 +8,8 @@ const P = require("./partials.cjs"),
   S = require("./seo.cjs"),
   G = require("./pages/index.cjs"),
   D = require("./document.cjs"),
-  T = require("./pages/stories.cjs");
+  T = require("./pages/stories.cjs"),
+  E = require("./estimate-prices.cjs");
 const root = P.root,
   site = path.join(root, ".site"),
   pub = path.join(root, "public");
@@ -24,7 +25,7 @@ const indexNowKey = (config = S.readConfig(root)) => {
   if (key && !/^[a-zA-Z0-9-]{8,128}$/.test(key)) throw Error("Clé IndexNow invalide dans seo.config.json");
   return key;
 };
-const generatedPublic = [...Object.keys(vendor), "sitemap.xml", "inquiry-config.js", ...(indexNowKey() ? [indexNowKey() + ".txt"] : [])];
+const generatedPublic = [...Object.keys(vendor), "sitemap.xml", "inquiry-config.js", "estimation-prix.js", ...(indexNowKey() ? [indexNowKey() + ".txt"] : [])];
 /* Address of the reception route (pages/api/demande.js). */
 const ENDPOINT = "/api/demande/";
 /* Settings read by public/estimation.js. The form posts to the site only when
@@ -80,6 +81,7 @@ function prepare() {
   fs.writeFileSync(path.join(pub, "sitemap.xml"), S.sitemap(config, indexable, lastmod));
   if (live) fs.writeFileSync(path.join(pub, "robots.txt"), S.liveRobots(config));
   fs.writeFileSync(path.join(pub, "inquiry-config.js"), inquiryConfig());
+  fs.writeFileSync(path.join(pub, "estimation-prix.js"), E.pricesScript());
   if (indexNowKey(config)) fs.writeFileSync(path.join(pub, indexNowKey(config) + ".txt"), indexNowKey(config));
   return {
     generated,
