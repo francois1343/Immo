@@ -100,3 +100,22 @@ Un guide de catégorie `local` présente un atout du secteur et le relie à la v
 ## Météo des lacs (24 novembre 2026)
 
 Le bloc « Aux Lacs de l’Eau d’Heure » (accueil, sous le conseil de saison, et guide des lacs) affiche un pictogramme, la température et un message selon le temps de l’heure. Les prévisions viennent de MET Norway (CC BY 4.0, source créditée dans le bloc) et sont lues par le serveur (`pages/api/meteo.js`, logique dans `lib/weather.mjs`) : le navigateur ne parle qu’au site, la politique de sécurité reste fermée, la réponse est gardée trois heures comme le demande le service. Sans script ou sans réponse, le bloc garde sa ligne par défaut, qui mène au guide. Le conseil de saison, lui, reste celui du calendrier. Les messages sont dans `messageOf` ; un guide reçoit le bloc avec `"weather": true`.
+
+## Lot de pages d’atterrissage (7 décembre 2026, branche `feat/landing-300`)
+
+Environ 300 pages de plus, chacune portée par une information qu’aucune autre page du site ne donne. Rien n’est en production avant la vérification du patron.
+
+| Source | Rôle |
+|---|---|
+| `data/statistics.json` | Chiffres officiels Statbel : habitants de chaque village au 1er janvier (et un an plus tôt), superficie, parc de bâtiments de chaque commune (types, époque, garages, chauffage) et de la Wallonie. Généré par `npm run open-data -- <secteurs N.txt> <secteurs N-1.txt> <building_stock_open_data.txt>` ; le build ne télécharge rien. |
+| `data/local.json` (`justice`) | Justice de paix et tribunal compétents par commune (tribunaux-rechtbanken.be). Pour les communes namuroises, le canton de Philippeville a deux greffes (Couvin, Florennes) : les deux sont affichés. |
+| `data/services.json` | Nouvelles prestations par commune : villa, maison mitoyenne, fermette, maison héritée, maison de commerce ; « Vendre un terrain » par commune rétabli. Le champ `stock` choisit l’angle des chiffres, `angleItems` les vérifications locales. |
+| `data/guides-library.json` | Bibliothèque de guides pratiques classés par `theme` (documents et PEB, prix, vente, famille, fiscalité, biens particuliers, acheteurs). Un guide renvoie aux guides de son thème ; la page `/guides/` les présente par thème. |
+
+Familles nouvelles ou rouvertes :
+
+- `housing` : `/secteurs/{commune}/parc-immobilier/`, habitants par village et parc de maisons comparé à la Wallonie, avec ce que ces chiffres changent pour une vente. **Famille non approuvée** dans `data/editorial.json` : ces pages restent `noindex` jusqu’à l’accord du patron.
+- `service-locality` (estimation par village) : les villages ont désormais leurs habitants et leur superficie officiels ; les déclinaisons qui manquaient de repères propres passent le contrôle qualité.
+- `service-commune` pour les nouvelles prestations : un bloc de chiffres du parc immobilier propre à chaque commune.
+
+Un village sans section statistique propre (Fourbechies, Beignée) n’a pas de chiffre. Le réseau professionnel de Martin (certificateur PEB, contrôle électrique, géomètre, notaire, entrepreneurs) est mentionné là où il sert, sans nommer de partenaire.

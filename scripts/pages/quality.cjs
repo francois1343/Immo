@@ -36,11 +36,12 @@ const RULES = {
   locality: { words: 160, facts: 2, similarity: 0.85 },
   "service-commune": { words: 260, facts: 3, similarity: 0.8 },
   "service-locality": { words: 220, facts: 3, similarity: 0.8 },
+  housing: { words: 350, facts: 4, similarity: 0.8 },
 };
 
 /* Order of publication once pages are approved: the base of the site first,
    then the service pages per commune, then the villages. */
-const PHASES = { service: 1, guide: 1, "guide-index": 1, article: 1, "article-index": 1, commune: 1, "service-commune": 2, locality: 3, "service-locality": 3 };
+const PHASES = { service: 1, guide: 1, "guide-index": 1, article: 1, "article-index": 1, commune: 1, housing: 2, "service-commune": 2, locality: 3, "service-locality": 3 };
 function evaluate(pages, editorial = {}) {
   const approvedFamilies = new Set(editorial.approvedFamilies || []),
     approvedRoutes = new Set(editorial.approvedRoutes || []),

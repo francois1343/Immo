@@ -19,12 +19,14 @@ function load() {
     zones,
     pro,
     services: optional("services.json", { services: [] }).services,
-    guides: optional("guides.json", { guides: [] }).guides,
+    /* The first guides, then the library of practical guides, sorted by theme. */
+    guides: [...optional("guides.json", { guides: [] }).guides, ...optional("guides-library.json", { guides: [] }).guides],
     articles: optional("articles.json", { articles: [] }).articles,
     seasons: optional("seasons.json", null),
     local: optional("local.json", { communes: {} }),
     editorial: optional("editorial.json", {}),
     reviews: optional("reviews.json", {}),
+    stats: optional("statistics.json", null),
   };
   validate(data);
   return data;
@@ -45,6 +47,7 @@ function validate({ zones, services, guides, local, articles = [], seasons }) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.slug) || seen.has(g.slug))
       throw Error("guides.json : slug invalide ou en double : " + g.slug);
     seen.add(g.slug);
+    if (g.theme && !R.THEMES[g.theme]) throw Error("guides : thème inconnu : " + g.theme + " (" + g.slug + ")");
   }
   /* Local facts may only describe a configured commune and a targeted locality. */
   for (const [id, L] of Object.entries(local.communes || {})) {
@@ -152,6 +155,18 @@ function build(data, held) {
         render: (ctx) => R.locality(ctx, c, l),
       });
     }
+    if (data.stats && data.stats.communes[c.id])
+      specs.push({
+        route: `/secteurs/${c.id}/parc-immobilier/`,
+        family: "housing",
+        commune: c.id,
+        /* Long commune names keep the short form, within the 70 characters a result shows. */
+        title: [`Parc immobilier ${de(c.commune)} : maisons et villages en chiffres`, `Parc immobilier ${de(c.commune)} : les chiffres`].find((x) => x.length <= 70),
+        h1: `Maisons et villages ${de(c.commune)} : le parc immobilier en chiffres`,
+        description: `Habitants par village, types et âge des maisons, garages et chauffage : les chiffres officiels Statbel de la commune ${de(c.commune)}, comparés à la Wallonie.`,
+        breadcrumbs: [HOME, ["Secteurs", "/secteurs/"], [place.lieu, P.communeRoute(c)], ["Parc immobilier", null]],
+        render: (ctx) => R.housing(ctx, c),
+      });
     for (const s of data.services) {
       const route = `/${s.slug}/${c.id}/`;
       const base = { family: "service-commune", service: s.id, commune: c.id };

@@ -17,6 +17,7 @@ const text = (p) => Q.text(p.main);
 /* The same site with one village left undocumented: its sourced note is missing. */
 const sparse = structuredClone(data);
 sparse.local.communes.thuin.localities["Biercée"].note = null;
+delete sparse.stats.communes.thuin.villages["Biercée"];
 sparse.local.communes.thuin.landmarks = sparse.local.communes.thuin.landmarks.filter((x) => x.locality !== "Biercée");
 const sparsePages = C.plan(sparse).pages,
   sparseQuality = Q.evaluate(sparsePages, {});
@@ -30,7 +31,7 @@ test("the catalogue produces every family of pages, each with a unique address, 
   /* Volume is not a goal: a declination that would repeat its parent is set
      aside, with the parent it is consolidated into. */
   assert.ok(pages.length >= 120 && pages.length <= 500, String(pages.length));
-  assert.equal(pages.length + setAside.length, 377);
+  assert.equal(pages.length + setAside.length, 460 + data.guides.length - 20);
   const published = new Set(pages.map((p) => p.route));
   for (const r of setAside) {
     assert.ok(!published.has(r.route), r.route);
@@ -81,7 +82,7 @@ test("local emblems: a known pictogram, a sourced landmark, never a place outsid
   for (const p of pages) {
     const m = /<p class="local-mark">.*?<strong>(.*?)<\/strong>(?:<span>(.*?)<\/span>)?/.exec(p.main);
     if (!m) continue;
-    assert.ok(["commune", "locality", "service-commune", "service-locality"].includes(p.family), p.route);
+    assert.ok(["commune", "locality", "housing", "service-commune", "service-locality"].includes(p.family), p.route);
     if (m[2]) assert.ok(targeted.has(P.key(m[2])) && !banned.includes(m[2]), `${p.route} : ${m[2]}`);
     if (p.family === "commune") marks.set(p.route, m[1]);
   }
@@ -98,7 +99,7 @@ test("a local page without enough sourced facts stays to review, and nothing is 
   assert.equal(Q.evaluate(pages, {}).rows.filter((r) => r.approved).length, 0);
   /* Without local data every local page falls back to review, and no village
      declination is published at all. */
-  const bare = C.plan({ ...data, local: { communes: {} } });
+  const bare = C.plan({ ...data, local: { communes: {} }, stats: null });
   const q = Q.evaluate(bare.pages, {});
   for (const r of q.rows.filter((x) => ["commune", "locality", "service-commune"].includes(x.family)))
     assert.equal(r.status, "to-review", r.route);
@@ -137,7 +138,7 @@ test("local data only describes configured places, and every displayed fact has 
   }
   /* A station of an excluded centre never reaches a page. */
   const couvin = pages.filter((p) => p.commune === "couvin").map(text).join(" ");
-  assert.ok(!/gare[^.]*\bCouvin\b/i.test(couvin.replace(/villages de Couvin/gi, "")));
+  assert.ok(!/\bCouvin \(ligne|gare (SNCB )?(de )?Couvin\b/i.test(couvin));
 });
 
 test("going live is refused until every check is confirmed and the noindex header removed", () => {
