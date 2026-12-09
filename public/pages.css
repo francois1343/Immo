@@ -536,3 +536,23 @@
 .stories-block .stories {
   margin: 16px 0 10px;
 }
+/* ── Lot du 7 décembre 2026 : tableaux de chiffres sur téléphone ── */
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: var(--fs-s, 13.5px);
+}
+@media (max-width: 560px) {
+  .data-table {
+    min-width: 0;
+  }
+  .data-table th,
+  .data-table td {
+    padding-right: 8px;
+  }
+  .data-table td {
+    white-space: nowrap;
+  }
+}

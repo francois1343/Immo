@@ -6,10 +6,10 @@
     "node": ">=22"
   },
   "dependencies": {
-    "html-react-parser": "6.1.10",
-    "libphonenumber-js": "1.13.17",
-    "next": "16.4.6",
-    "nodemailer": "10.6.1",
+    "html-react-parser": "6.1.11",
+    "libphonenumber-js": "1.13.18",
+    "next": "16.5.1",
+    "nodemailer": "10.6.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -22,6 +22,7 @@
     "test": "node --test tests/site.test.cjs tests/seo.test.cjs tests/inquiry.test.mjs tests/zones.test.cjs tests/pages.test.cjs tests/publication.test.cjs tests/editorial.test.cjs tests/weather.test.mjs tests/estimate.test.cjs",
     "indexnow": "node scripts/indexnow.cjs",
     "editorial": "node scripts/editorial.cjs",
-    "streets": "node scripts/streets.cjs"
+    "streets": "node scripts/streets.cjs",
+    "open-data": "node scripts/open-data.cjs"
   }
 }

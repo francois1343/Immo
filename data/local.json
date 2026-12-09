@@ -210,6 +210,20 @@
           "note": "Habitat dispersé : un centre et onze hameaux",
           "source": "https://fr.wikipedia.org/wiki/Thirimont_(Beaumont)"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "froidchapelle": {
@@ -376,6 +390,20 @@
           "note": "Village natal du compositeur François-Joseph Gossec (1734-1829), bordé par Barbençon, Erpion et Froidchapelle",
           "source": "https://fr.wikipedia.org/wiki/Vergnies"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "sivry-rance": {
@@ -525,6 +553,20 @@
           "note": "Centre administratif de la commune de Sivry-Rance",
           "source": "https://fr.wikipedia.org/wiki/Sivry_(Belgique)"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "chimay": {
@@ -851,6 +893,20 @@
           "note": "Sur le territoire du Parc national de l’Entre-Sambre-et-Meuse",
           "source": "https://fr.wikipedia.org/wiki/Virelles"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "thuin": {
@@ -1088,6 +1144,20 @@
           "note": null,
           "source": "https://fr.wikipedia.org/wiki/Beffroi_de_Thuin"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Thuin",
+          "address": "Grand’Rue 46, 6530 Thuin",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin/info"
       }
     },
     "ham-sur-heure-nalinnes": {
@@ -1284,6 +1354,20 @@
           "note": "Quartier de Nalinnes-Bultia bordé par la route nationale N5",
           "source": "https://fr.wikipedia.org/wiki/Ham-sur-Heure-Nalinnes"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Thuin",
+          "address": "Grand’Rue 46, 6530 Thuin",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin/info"
       }
     },
     "walcourt": {
@@ -1662,6 +1746,31 @@
           "note": null,
           "source": "https://www.belgiantrain.be/fr/station-information/namur/yves-gomezee"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Philippeville",
+          "address": null,
+          "url": "https://tribunaux-rechtbanken.be/fr/justices-de-paix-de-namur/divisions"
+        },
+        "cantonSeats": [
+          {
+            "name": "siège de Couvin",
+            "address": "Rue du Bercet 12, 5660 Couvin",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin"
+          },
+          {
+            "name": "siège de Florennes",
+            "address": "Rue de Mettet 21, 5620 Florennes",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-florennes"
+          }
+        ],
+        "tribunal": {
+          "name": "Tribunal de première instance de Namur, division Dinant",
+          "address": "Place du Palais de Justice 6, 5500 Dinant",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-de-namur-division-dinant"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin/info"
       }
     },
     "cerfontaine": {
@@ -1847,6 +1956,31 @@
           "note": "Village bordé à l’est par la route nationale N40",
           "source": "https://fr.wikipedia.org/wiki/Villers-Deux-%C3%89glises"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Philippeville",
+          "address": null,
+          "url": "https://tribunaux-rechtbanken.be/fr/justices-de-paix-de-namur/divisions"
+        },
+        "cantonSeats": [
+          {
+            "name": "siège de Couvin",
+            "address": "Rue du Bercet 12, 5660 Couvin",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin"
+          },
+          {
+            "name": "siège de Florennes",
+            "address": "Rue de Mettet 21, 5620 Florennes",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-florennes"
+          }
+        ],
+        "tribunal": {
+          "name": "Tribunal de première instance de Namur, division Dinant",
+          "address": "Place du Palais de Justice 6, 5500 Dinant",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-de-namur-division-dinant"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin/info"
       }
     },
     "philippeville": {
@@ -2222,6 +2356,31 @@
           "note": "Village situé entre les routes nationales N40, N97 et N98, à l’est de Philippeville",
           "source": "https://fr.wikipedia.org/wiki/Vodec%C3%A9e"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Philippeville",
+          "address": null,
+          "url": "https://tribunaux-rechtbanken.be/fr/justices-de-paix-de-namur/divisions"
+        },
+        "cantonSeats": [
+          {
+            "name": "siège de Couvin",
+            "address": "Rue du Bercet 12, 5660 Couvin",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin"
+          },
+          {
+            "name": "siège de Florennes",
+            "address": "Rue de Mettet 21, 5620 Florennes",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-florennes"
+          }
+        ],
+        "tribunal": {
+          "name": "Tribunal de première instance de Namur, division Dinant",
+          "address": "Place du Palais de Justice 6, 5500 Dinant",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-de-namur-division-dinant"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin/info"
       }
     },
     "couvin": {
@@ -2366,6 +2525,31 @@
           "note": null,
           "source": "https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Philippeville",
+          "address": null,
+          "url": "https://tribunaux-rechtbanken.be/fr/justices-de-paix-de-namur/divisions"
+        },
+        "cantonSeats": [
+          {
+            "name": "siège de Couvin",
+            "address": "Rue du Bercet 12, 5660 Couvin",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin"
+          },
+          {
+            "name": "siège de Florennes",
+            "address": "Rue de Mettet 21, 5620 Florennes",
+            "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-florennes"
+          }
+        ],
+        "tribunal": {
+          "name": "Tribunal de première instance de Namur, division Dinant",
+          "address": "Place du Palais de Justice 6, 5500 Dinant",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-de-namur-division-dinant"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-philippeville-siege-couvin/info"
       }
     },
     "merbes-le-chateau": {
@@ -2501,6 +2685,20 @@
           "note": "Village agricole à cheval sur la région du Centre et la Thudinie, où naît le ruisseau Braquet, affluent de la Sambre",
           "source": "https://fr.wikipedia.org/wiki/Merbes-Sainte-Marie"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "erquelinnes": {
@@ -2649,6 +2847,20 @@
           "note": null,
           "source": "https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Chimay",
+          "address": "Grand’Place 13, 6460 Chimay",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-chimay/info"
       }
     },
     "montigny-le-tilleul": {
@@ -2746,6 +2958,20 @@
           "note": null,
           "source": "https://fr.wikipedia.org/wiki/Route_nationale_53_(Belgique)"
         }
+      },
+      "justice": {
+        "justiceDePaix": {
+          "name": "Justice de paix du canton de Thuin",
+          "address": "Grand’Rue 46, 6530 Thuin",
+          "url": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin"
+        },
+        "cantonSeats": [],
+        "tribunal": {
+          "name": "Tribunal de première instance du Hainaut, division Charleroi",
+          "address": "Avenue Général Michel 2 boîte 1, 6000 Charleroi",
+          "url": "https://tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-hainaut-division-charleroi"
+        },
+        "source": "https://tribunaux-rechtbanken.be/fr/justice-de-paix-de-thuin/info"
       }
     }
   }

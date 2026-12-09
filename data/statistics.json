@@ -1,0 +1,1388 @@
+{
+ "about": "Chiffres officiels Statbel par commune et par village (section statistique de l’ancienne commune). Population au 1er janvier, parc de bâtiments au 1er janvier (statistique cadastrale). Généré par scripts/open-data.cjs : ne pas modifier à la main.",
+ "population": {
+  "year": 2026,
+  "before": 2025,
+  "date": "2026-01-01",
+  "source": "https://statbel.fgov.be/fr/open-data/population-par-secteur-statistique-13"
+ },
+ "stock": {
+  "year": 2026,
+  "date": "2026-01-01",
+  "source": "https://statbel.fgov.be/fr/open-data/statistique-cadastrale-du-parc-de-batiments-27"
+ },
+ "wallonia": {
+  "buildings": {
+   "closed": 423697,
+   "semiDetached": 383683,
+   "detached": 524070,
+   "apartmentBuildings": 62157,
+   "shops": 37534,
+   "other": 293469
+  },
+  "periods": {
+   "before1900": 465710,
+   "1900to1918": 163359,
+   "1919to1945": 184544,
+   "1946to1961": 181009,
+   "1962to1970": 128134,
+   "1971to1981": 193677,
+   "1982to1991": 97403,
+   "1992to2001": 108118,
+   "2002to2011": 93765,
+   "after2011": 106908
+  },
+  "houses": {
+   "periods": {
+    "before1900": 382747,
+    "1900to1918": 139612,
+    "1919to1945": 149983,
+    "1946to1961": 130080,
+    "1962to1970": 86808,
+    "1971to1981": 145019,
+    "1982to1991": 65252,
+    "1992to2001": 79593,
+    "2002to2011": 72500,
+    "after2011": 79536
+   },
+   "centralHeating": 931843,
+   "garages": 801436,
+   "total": 1331450
+  },
+  "garages": 836211,
+  "centralHeating": 1011974,
+  "dwellings": 1825040,
+  "footprint": {
+   "under45": 44410,
+   "45to64": 156183,
+   "65to104": 440432,
+   "over104": 690425
+  },
+  "total": 1724610
+ },
+ "communes": {
+  "beaumont": {
+   "nis": "56005",
+   "population": 7104,
+   "populationBefore": 7096,
+   "hectares": 9348,
+   "villages": {
+    "Barbençon": {
+     "section": "56005B",
+     "population": 906,
+     "populationBefore": 894,
+     "hectares": 1789
+    },
+    "Beaumont": {
+     "section": "56005A",
+     "population": 1882,
+     "populationBefore": 1887,
+     "hectares": 697
+    },
+    "Leugnies": {
+     "section": "56005E",
+     "population": 380,
+     "populationBefore": 382,
+     "hectares": 833
+    },
+    "Leval-Chaudeville": {
+     "section": "56005F",
+     "population": 540,
+     "populationBefore": 531,
+     "hectares": 408
+    },
+    "Renlies": {
+     "section": "56005C",
+     "population": 525,
+     "populationBefore": 529,
+     "hectares": 1420
+    },
+    "Solre-Saint-Géry": {
+     "section": "56005D",
+     "population": 738,
+     "populationBefore": 740,
+     "hectares": 1758
+    },
+    "Strée": {
+     "section": "56005H",
+     "population": 1463,
+     "populationBefore": 1483,
+     "hectares": 1159
+    },
+    "Thirimont": {
+     "section": "56005G",
+     "population": 670,
+     "populationBefore": 650,
+     "hectares": 1283
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 465,
+     "semiDetached": 823,
+     "detached": 1681,
+     "apartmentBuildings": 58,
+     "shops": 91,
+     "other": 981
+    },
+    "periods": {
+     "before1900": 2001,
+     "1900to1918": 112,
+     "1919to1945": 167,
+     "1946to1961": 230,
+     "1962to1970": 247,
+     "1971to1981": 376,
+     "1982to1991": 212,
+     "1992to2001": 298,
+     "2002to2011": 209,
+     "after2011": 242
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1586,
+      "1900to1918": 81,
+      "1919to1945": 80,
+      "1946to1961": 103,
+      "1962to1970": 148,
+      "1971to1981": 282,
+      "1982to1991": 141,
+      "1992to2001": 191,
+      "2002to2011": 175,
+      "after2011": 180
+     },
+     "centralHeating": 1778,
+     "garages": 1823,
+     "total": 2969
+    },
+    "garages": 1865,
+    "centralHeating": 1889,
+    "dwellings": 3501,
+    "footprint": {
+     "under45": 100,
+     "45to64": 183,
+     "65to104": 754,
+     "over104": 1932
+    },
+    "total": 4099
+   }
+  },
+  "froidchapelle": {
+   "nis": "56029",
+   "population": 3999,
+   "populationBefore": 4067,
+   "hectares": 8654,
+   "villages": {
+    "Boussu-lez-Walcourt": {
+     "section": "56029D",
+     "population": 878,
+     "populationBefore": 869,
+     "hectares": 1434
+    },
+    "Erpion": {
+     "section": "56029C",
+     "population": 338,
+     "populationBefore": 345,
+     "hectares": 1320
+    },
+    "Froidchapelle": {
+     "section": "56029A",
+     "population": 2248,
+     "populationBefore": 2311,
+     "hectares": 4679
+    },
+    "Vergnies": {
+     "section": "56029B",
+     "population": 533,
+     "populationBefore": 542,
+     "hectares": 1222
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 193,
+     "semiDetached": 416,
+     "detached": 850,
+     "apartmentBuildings": 31,
+     "shops": 40,
+     "other": 1575
+    },
+    "periods": {
+     "before1900": 1073,
+     "1900to1918": 97,
+     "1919to1945": 53,
+     "1946to1961": 70,
+     "1962to1970": 48,
+     "1971to1981": 335,
+     "1982to1991": 119,
+     "1992to2001": 286,
+     "2002to2011": 569,
+     "after2011": 453
+    },
+    "houses": {
+     "periods": {
+      "before1900": 877,
+      "1900to1918": 73,
+      "1919to1945": 26,
+      "1946to1961": 30,
+      "1962to1970": 27,
+      "1971to1981": 51,
+      "1982to1991": 33,
+      "1992to2001": 59,
+      "2002to2011": 139,
+      "after2011": 144
+     },
+     "centralHeating": 902,
+     "garages": 873,
+     "total": 1459
+    },
+    "garages": 898,
+    "centralHeating": 953,
+    "dwellings": 2781,
+    "footprint": {
+     "under45": 49,
+     "45to64": 117,
+     "65to104": 277,
+     "over104": 1016
+    },
+    "total": 3105
+   }
+  },
+  "sivry-rance": {
+   "nis": "56088",
+   "population": 4828,
+   "populationBefore": 4862,
+   "hectares": 7356,
+   "villages": {
+    "Grandrieu": {
+     "section": "56088B",
+     "population": 610,
+     "populationBefore": 613,
+     "hectares": 1385
+    },
+    "Montbliart": {
+     "section": "56088E",
+     "population": 316,
+     "populationBefore": 315,
+     "hectares": 520
+    },
+    "Rance": {
+     "section": "56088D",
+     "population": 1733,
+     "populationBefore": 1759,
+     "hectares": 1952
+    },
+    "Sautin": {
+     "section": "56088C",
+     "population": 547,
+     "populationBefore": 552,
+     "hectares": 1129
+    },
+    "Sivry": {
+     "section": "56088A",
+     "population": 1622,
+     "populationBefore": 1623,
+     "hectares": 2369
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 271,
+     "semiDetached": 577,
+     "detached": 1365,
+     "apartmentBuildings": 31,
+     "shops": 46,
+     "other": 601
+    },
+    "periods": {
+     "before1900": 1627,
+     "1900to1918": 143,
+     "1919to1945": 76,
+     "1946to1961": 83,
+     "1962to1970": 126,
+     "1971to1981": 192,
+     "1982to1991": 137,
+     "1992to2001": 131,
+     "2002to2011": 193,
+     "after2011": 183
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1374,
+      "1900to1918": 112,
+      "1919to1945": 37,
+      "1946to1961": 36,
+      "1962to1970": 81,
+      "1971to1981": 143,
+      "1982to1991": 79,
+      "1992to2001": 76,
+      "2002to2011": 145,
+      "after2011": 130
+     },
+     "centralHeating": 1453,
+     "garages": 1509,
+     "total": 2213
+    },
+    "garages": 1539,
+    "centralHeating": 1518,
+    "dwellings": 2624,
+    "footprint": {
+     "under45": 52,
+     "45to64": 73,
+     "65to104": 447,
+     "over104": 1641
+    },
+    "total": 2891
+   }
+  },
+  "chimay": {
+   "nis": "56016",
+   "population": 9606,
+   "populationBefore": 9673,
+   "hectares": 19860,
+   "villages": {
+    "Baileux": {
+     "section": "56016E",
+     "population": 1155,
+     "populationBefore": 1192,
+     "hectares": 2431
+    },
+    "Bailièvre": {
+     "section": "56016N",
+     "population": 228,
+     "populationBefore": 226,
+     "hectares": 685
+    },
+    "Bourlers": {
+     "section": "56016H",
+     "population": 705,
+     "populationBefore": 690,
+     "hectares": 1886
+    },
+    "Chimay": {
+     "section": "56016A",
+     "population": 3180,
+     "populationBefore": 3206,
+     "hectares": 4423
+    },
+    "Forges": {
+     "section": "56016J",
+     "population": 1280,
+     "populationBefore": 1293,
+     "hectares": 1677
+    },
+    "L’Escaillère": {
+     "section": "56016F",
+     "population": 202,
+     "populationBefore": 201,
+     "hectares": 1428
+    },
+    "Lompret": {
+     "section": "56016D",
+     "population": 136,
+     "populationBefore": 134,
+     "hectares": 750
+    },
+    "Rièzes": {
+     "section": "56016G",
+     "population": 343,
+     "populationBefore": 342,
+     "hectares": 664
+    },
+    "Robechies": {
+     "section": "56016P",
+     "population": 271,
+     "populationBefore": 278,
+     "hectares": 578
+    },
+    "Saint-Remy": {
+     "section": "56016K",
+     "population": 388,
+     "populationBefore": 402,
+     "hectares": 974
+    },
+    "Salles": {
+     "section": "56016M",
+     "population": 237,
+     "populationBefore": 239,
+     "hectares": 1151
+    },
+    "Vaulx-lez-Chimay": {
+     "section": "56016C",
+     "population": 165,
+     "populationBefore": 162,
+     "hectares": 538
+    },
+    "Villers-la-Tour": {
+     "section": "56016L",
+     "population": 499,
+     "populationBefore": 494,
+     "hectares": 802
+    },
+    "Virelles": {
+     "section": "56016B",
+     "population": 816,
+     "populationBefore": 812,
+     "hectares": 1873
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 670,
+     "semiDetached": 1188,
+     "detached": 2352,
+     "apartmentBuildings": 98,
+     "shops": 155,
+     "other": 1973
+    },
+    "periods": {
+     "before1900": 2477,
+     "1900to1918": 606,
+     "1919to1945": 370,
+     "1946to1961": 298,
+     "1962to1970": 276,
+     "1971to1981": 1017,
+     "1982to1991": 416,
+     "1992to2001": 378,
+     "2002to2011": 268,
+     "after2011": 325
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1894,
+      "1900to1918": 480,
+      "1919to1945": 223,
+      "1946to1961": 142,
+      "1962to1970": 151,
+      "1971to1981": 486,
+      "1982to1991": 218,
+      "1992to2001": 250,
+      "2002to2011": 190,
+      "after2011": 176
+     },
+     "centralHeating": 2567,
+     "garages": 2463,
+     "total": 4210
+    },
+    "garages": 2512,
+    "centralHeating": 2759,
+    "dwellings": 5504,
+    "footprint": {
+     "under45": 147,
+     "45to64": 328,
+     "65to104": 1019,
+     "over104": 2716
+    },
+    "total": 6436
+   }
+  },
+  "thuin": {
+   "nis": "56078",
+   "population": 14916,
+   "populationBefore": 14864,
+   "hectares": 7666,
+   "villages": {
+    "Biercée": {
+     "section": "56078H",
+     "population": 1132,
+     "populationBefore": 1137,
+     "hectares": 346
+    },
+    "Biesme-sous-Thuin": {
+     "section": "56078C",
+     "population": 546,
+     "populationBefore": 550,
+     "hectares": 454
+    },
+    "Donstiennes": {
+     "section": "56078E",
+     "population": 217,
+     "populationBefore": 221,
+     "hectares": 455
+    },
+    "Gozée": {
+     "section": "56078B",
+     "population": 4186,
+     "populationBefore": 4113,
+     "hectares": 1880
+    },
+    "Leers-et-Fosteau": {
+     "section": "56078G",
+     "population": 386,
+     "populationBefore": 383,
+     "hectares": 201
+    },
+    "Ragnies": {
+     "section": "56078F",
+     "population": 413,
+     "populationBefore": 422,
+     "hectares": 1314
+    },
+    "Thuillies": {
+     "section": "56078D",
+     "population": 2030,
+     "populationBefore": 2040,
+     "hectares": 1432
+    },
+    "Thuin": {
+     "section": "56078A",
+     "population": 6006,
+     "populationBefore": 5998,
+     "hectares": 1582
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 1243,
+     "semiDetached": 1951,
+     "detached": 3004,
+     "apartmentBuildings": 171,
+     "shops": 161,
+     "other": 1236
+    },
+    "periods": {
+     "before1900": 2744,
+     "1900to1918": 457,
+     "1919to1945": 380,
+     "1946to1961": 505,
+     "1962to1970": 470,
+     "1971to1981": 1274,
+     "1982to1991": 582,
+     "1992to2001": 513,
+     "2002to2011": 351,
+     "after2011": 486
+    },
+    "houses": {
+     "periods": {
+      "before1900": 2265,
+      "1900to1918": 333,
+      "1919to1945": 239,
+      "1946to1961": 307,
+      "1962to1970": 397,
+      "1971to1981": 1145,
+      "1982to1991": 487,
+      "1992to2001": 415,
+      "2002to2011": 259,
+      "after2011": 351
+     },
+     "centralHeating": 5158,
+     "garages": 4362,
+     "total": 6198
+    },
+    "garages": 4471,
+    "centralHeating": 5453,
+    "dwellings": 7418,
+    "footprint": {
+     "under45": 220,
+     "45to64": 597,
+     "65to104": 1640,
+     "over104": 3741
+    },
+    "total": 7766
+   }
+  },
+  "ham-sur-heure-nalinnes": {
+   "nis": "56086",
+   "population": 13856,
+   "populationBefore": 13838,
+   "hectares": 4571,
+   "villages": {
+    "Cour-sur-Heure": {
+     "section": "56086C",
+     "population": 759,
+     "populationBefore": 764,
+     "hectares": 486
+    },
+    "Ham-sur-Heure": {
+     "section": "56086A",
+     "population": 4868,
+     "populationBefore": 4851,
+     "hectares": 1204
+    },
+    "Jamioulx": {
+     "section": "56086E",
+     "population": 1577,
+     "populationBefore": 1584,
+     "hectares": 329
+    },
+    "Marbaix-la-Tour": {
+     "section": "56086D",
+     "population": 768,
+     "populationBefore": 769,
+     "hectares": 610
+    },
+    "Nalinnes": {
+     "section": "56086B",
+     "population": 5884,
+     "populationBefore": 5870,
+     "hectares": 1942
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 770,
+     "semiDetached": 1434,
+     "detached": 3668,
+     "apartmentBuildings": 101,
+     "shops": 83,
+     "other": 1001
+    },
+    "periods": {
+     "before1900": 1812,
+     "1900to1918": 438,
+     "1919to1945": 378,
+     "1946to1961": 716,
+     "1962to1970": 641,
+     "1971to1981": 1125,
+     "1982to1991": 510,
+     "1992to2001": 601,
+     "2002to2011": 392,
+     "after2011": 441
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1515,
+      "1900to1918": 357,
+      "1919to1945": 289,
+      "1946to1961": 540,
+      "1962to1970": 537,
+      "1971to1981": 1010,
+      "1982to1991": 397,
+      "1992to2001": 508,
+      "2002to2011": 343,
+      "after2011": 375
+     },
+     "centralHeating": 4612,
+     "garages": 4511,
+     "total": 5872
+    },
+    "garages": 4580,
+    "centralHeating": 4775,
+    "dwellings": 6607,
+    "footprint": {
+     "under45": 114,
+     "45to64": 271,
+     "65to104": 1530,
+     "over104": 3957
+    },
+    "total": 7057
+   }
+  },
+  "walcourt": {
+   "nis": "93088",
+   "population": 18338,
+   "populationBefore": 18353,
+   "hectares": 12364,
+   "villages": {
+    "Berzée": {
+     "section": "93088G",
+     "population": 912,
+     "populationBefore": 913,
+     "hectares": 620
+    },
+    "Castillon": {
+     "section": "93088D",
+     "population": 420,
+     "populationBefore": 422,
+     "hectares": 982
+    },
+    "Chastrès": {
+     "section": "93088N",
+     "population": 747,
+     "populationBefore": 743,
+     "hectares": 678
+    },
+    "Clermont": {
+     "section": "93088E",
+     "population": 792,
+     "populationBefore": 787,
+     "hectares": 1311
+    },
+    "Fontenelle": {
+     "section": "93088C",
+     "population": 160,
+     "populationBefore": 157,
+     "hectares": 401
+    },
+    "Fraire": {
+     "section": "93088P",
+     "population": 1457,
+     "populationBefore": 1438,
+     "hectares": 795
+    },
+    "Gourdinne": {
+     "section": "93088J",
+     "population": 1176,
+     "populationBefore": 1175,
+     "hectares": 588
+    },
+    "Laneffe": {
+     "section": "93088M",
+     "population": 1945,
+     "populationBefore": 1985,
+     "hectares": 729
+    },
+    "Pry": {
+     "section": "93088B",
+     "population": 513,
+     "populationBefore": 515,
+     "hectares": 419
+    },
+    "Rognée": {
+     "section": "93088F",
+     "population": 320,
+     "populationBefore": 303,
+     "hectares": 583
+    },
+    "Somzée": {
+     "section": "93088K",
+     "population": 1721,
+     "populationBefore": 1700,
+     "hectares": 535
+    },
+    "Tarcienne": {
+     "section": "93088L",
+     "population": 2155,
+     "populationBefore": 2188,
+     "hectares": 945
+    },
+    "Thy-le-Château": {
+     "section": "93088H",
+     "population": 2109,
+     "populationBefore": 2110,
+     "hectares": 811
+    },
+    "Vogenée": {
+     "section": "93088S",
+     "population": 129,
+     "populationBefore": 120,
+     "hectares": 433
+    },
+    "Walcourt": {
+     "section": "93088A",
+     "population": 2056,
+     "populationBefore": 2073,
+     "hectares": 1129
+    },
+    "Yves-Gomezée": {
+     "section": "93088R",
+     "population": 1726,
+     "populationBefore": 1724,
+     "hectares": 1405
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 1280,
+     "semiDetached": 1791,
+     "detached": 4596,
+     "apartmentBuildings": 182,
+     "shops": 102,
+     "other": 2024
+    },
+    "periods": {
+     "before1900": 3720,
+     "1900to1918": 364,
+     "1919to1945": 368,
+     "1946to1961": 499,
+     "1962to1970": 753,
+     "1971to1981": 1447,
+     "1982to1991": 636,
+     "1992to2001": 767,
+     "2002to2011": 771,
+     "after2011": 633
+    },
+    "houses": {
+     "periods": {
+      "before1900": 3055,
+      "1900to1918": 277,
+      "1919to1945": 169,
+      "1946to1961": 274,
+      "1962to1970": 510,
+      "1971to1981": 1199,
+      "1982to1991": 469,
+      "1992to2001": 612,
+      "2002to2011": 627,
+      "after2011": 467
+     },
+     "centralHeating": 5279,
+     "garages": 5474,
+     "total": 7667
+    },
+    "garages": 5579,
+    "centralHeating": 5491,
+    "dwellings": 8756,
+    "footprint": {
+     "under45": 141,
+     "45to64": 377,
+     "65to104": 1842,
+     "over104": 5307
+    },
+    "total": 9975
+   }
+  },
+  "cerfontaine": {
+   "nis": "93010",
+   "population": 5016,
+   "populationBefore": 4989,
+   "hectares": 8344,
+   "villages": {
+    "Cerfontaine": {
+     "section": "93010A",
+     "population": 2060,
+     "populationBefore": 2048,
+     "hectares": 2378
+    },
+    "Daussois": {
+     "section": "93010D",
+     "population": 538,
+     "populationBefore": 539,
+     "hectares": 780
+    },
+    "Senzeilles": {
+     "section": "93010F",
+     "population": 846,
+     "populationBefore": 831,
+     "hectares": 2190
+    },
+    "Silenrieux": {
+     "section": "93010C",
+     "population": 944,
+     "populationBefore": 935,
+     "hectares": 1440
+    },
+    "Soumoy": {
+     "section": "93010B",
+     "population": 207,
+     "populationBefore": 209,
+     "hectares": 549
+    },
+    "Villers-Deux-Églises": {
+     "section": "93010E",
+     "population": 421,
+     "populationBefore": 427,
+     "hectares": 1007
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 550,
+     "semiDetached": 636,
+     "detached": 958,
+     "apartmentBuildings": 44,
+     "shops": 41,
+     "other": 912
+    },
+    "periods": {
+     "before1900": 1516,
+     "1900to1918": 115,
+     "1919to1945": 191,
+     "1946to1961": 160,
+     "1962to1970": 123,
+     "1971to1981": 193,
+     "1982to1991": 230,
+     "1992to2001": 165,
+     "2002to2011": 219,
+     "after2011": 221
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1215,
+      "1900to1918": 85,
+      "1919to1945": 74,
+      "1946to1961": 74,
+      "1962to1970": 47,
+      "1971to1981": 119,
+      "1982to1991": 88,
+      "1992to2001": 97,
+      "2002to2011": 170,
+      "after2011": 172
+     },
+     "centralHeating": 1199,
+     "garages": 1312,
+     "total": 2144
+    },
+    "garages": 1348,
+    "centralHeating": 1264,
+    "dwellings": 2723,
+    "footprint": {
+     "under45": 72,
+     "45to64": 119,
+     "65to104": 529,
+     "over104": 1424
+    },
+    "total": 3141
+   }
+  },
+  "philippeville": {
+   "nis": "93056",
+   "population": 9599,
+   "populationBefore": 9589,
+   "hectares": 15735,
+   "villages": {
+    "Fagnolle": {
+     "section": "93056L",
+     "population": 182,
+     "populationBefore": 185,
+     "hectares": 1248
+    },
+    "Franchimont": {
+     "section": "93056D",
+     "population": 362,
+     "populationBefore": 385,
+     "hectares": 757
+    },
+    "Jamagne": {
+     "section": "93056T",
+     "population": 329,
+     "populationBefore": 329,
+     "hectares": 678
+    },
+    "Jamiolle": {
+     "section": "93056S",
+     "population": 191,
+     "populationBefore": 194,
+     "hectares": 456
+    },
+    "Merlemont": {
+     "section": "93056H",
+     "population": 304,
+     "populationBefore": 300,
+     "hectares": 859
+    },
+    "Neuville": {
+     "section": "93056R",
+     "population": 1415,
+     "populationBefore": 1389,
+     "hectares": 1412
+    },
+    "Omezée": {
+     "section": "93056F",
+     "population": 75,
+     "populationBefore": 69,
+     "hectares": 400
+    },
+    "Philippeville": {
+     "section": "93056A",
+     "population": 2781,
+     "populationBefore": 2807,
+     "hectares": 1195
+    },
+    "Roly": {
+     "section": "93056M",
+     "population": 799,
+     "populationBefore": 788,
+     "hectares": 1665
+    },
+    "Romedenne": {
+     "section": "93056G",
+     "population": 597,
+     "populationBefore": 582,
+     "hectares": 1419
+    },
+    "Samart": {
+     "section": "93056P",
+     "population": 141,
+     "populationBefore": 139,
+     "hectares": 418
+    },
+    "Sart-en-Fagne": {
+     "section": "93056J",
+     "population": 239,
+     "populationBefore": 246,
+     "hectares": 373
+    },
+    "Sautour": {
+     "section": "93056N",
+     "population": 556,
+     "populationBefore": 539,
+     "hectares": 943
+    },
+    "Surice": {
+     "section": "93056E",
+     "population": 535,
+     "populationBefore": 549,
+     "hectares": 1271
+    },
+    "Villers-en-Fagne": {
+     "section": "93056K",
+     "population": 222,
+     "populationBefore": 213,
+     "hectares": 792
+    },
+    "Villers-le-Gambon": {
+     "section": "93056C",
+     "population": 688,
+     "populationBefore": 687,
+     "hectares": 1213
+    },
+    "Vodecée": {
+     "section": "93056B",
+     "population": 182,
+     "populationBefore": 187,
+     "hectares": 634
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 707,
+     "semiDetached": 933,
+     "detached": 1984,
+     "apartmentBuildings": 134,
+     "shops": 69,
+     "other": 2316
+    },
+    "periods": {
+     "before1900": 1778,
+     "1900to1918": 352,
+     "1919to1945": 557,
+     "1946to1961": 329,
+     "1962to1970": 464,
+     "1971to1981": 779,
+     "1982to1991": 408,
+     "1992to2001": 417,
+     "2002to2011": 536,
+     "after2011": 495
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1241,
+      "1900to1918": 246,
+      "1919to1945": 347,
+      "1946to1961": 162,
+      "1962to1970": 266,
+      "1971to1981": 405,
+      "1982to1991": 136,
+      "1992to2001": 180,
+      "2002to2011": 351,
+      "after2011": 281
+     },
+     "centralHeating": 2253,
+     "garages": 2261,
+     "total": 3624
+    },
+    "garages": 2323,
+    "centralHeating": 2420,
+    "dwellings": 5120,
+    "footprint": {
+     "under45": 86,
+     "45to64": 233,
+     "65to104": 904,
+     "over104": 2401
+    },
+    "total": 6143
+   }
+  },
+  "couvin": {
+   "nis": "93014",
+   "population": 13927,
+   "populationBefore": 13919,
+   "hectares": 20697,
+   "villages": {
+    "Aublain": {
+     "section": "93014L",
+     "population": 393,
+     "populationBefore": 378,
+     "hectares": 1238
+    },
+    "Boussu-en-Fagne": {
+     "section": "93014M",
+     "population": 500,
+     "populationBefore": 490,
+     "hectares": 2817
+    },
+    "Dailly": {
+     "section": "93014K",
+     "population": 327,
+     "populationBefore": 331,
+     "hectares": 958
+    },
+    "Mariembourg": {
+     "section": "93014P",
+     "population": 2130,
+     "populationBefore": 2138,
+     "hectares": 758
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 1393,
+     "semiDetached": 1463,
+     "detached": 3075,
+     "apartmentBuildings": 162,
+     "shops": 185,
+     "other": 2713
+    },
+    "periods": {
+     "before1900": 2877,
+     "1900to1918": 634,
+     "1919to1945": 813,
+     "1946to1961": 576,
+     "1962to1970": 709,
+     "1971to1981": 1185,
+     "1982to1991": 654,
+     "1992to2001": 520,
+     "2002to2011": 475,
+     "after2011": 534
+    },
+    "houses": {
+     "periods": {
+      "before1900": 2209,
+      "1900to1918": 508,
+      "1919to1945": 494,
+      "1946to1961": 324,
+      "1962to1970": 439,
+      "1971to1981": 762,
+      "1982to1991": 229,
+      "1992to2001": 299,
+      "2002to2011": 331,
+      "after2011": 329
+     },
+     "centralHeating": 3606,
+     "garages": 3569,
+     "total": 5931
+    },
+    "garages": 3640,
+    "centralHeating": 3886,
+    "dwellings": 7605,
+    "footprint": {
+     "under45": 238,
+     "45to64": 679,
+     "65to104": 1502,
+     "over104": 3512
+    },
+    "total": 8991
+   }
+  },
+  "merbes-le-chateau": {
+   "nis": "56049",
+   "population": 4193,
+   "populationBefore": 4137,
+   "hectares": 3053,
+   "villages": {
+    "Fontaine-Valmont": {
+     "section": "56049D",
+     "population": 1005,
+     "populationBefore": 988,
+     "hectares": 1250
+    },
+    "Labuissière": {
+     "section": "56049C",
+     "population": 1182,
+     "populationBefore": 1183,
+     "hectares": 508
+    },
+    "Merbes-le-Château": {
+     "section": "56049A",
+     "population": 1249,
+     "populationBefore": 1201,
+     "hectares": 749
+    },
+    "Merbes-Sainte-Marie": {
+     "section": "56049B",
+     "population": 757,
+     "populationBefore": 765,
+     "hectares": 547
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 364,
+     "semiDetached": 689,
+     "detached": 757,
+     "apartmentBuildings": 27,
+     "shops": 25,
+     "other": 452
+    },
+    "periods": {
+     "before1900": 1234,
+     "1900to1918": 126,
+     "1919to1945": 95,
+     "1946to1961": 124,
+     "1962to1970": 70,
+     "1971to1981": 228,
+     "1982to1991": 102,
+     "1992to2001": 97,
+     "2002to2011": 118,
+     "after2011": 119
+    },
+    "houses": {
+     "periods": {
+      "before1900": 1042,
+      "1900to1918": 98,
+      "1919to1945": 62,
+      "1946to1961": 55,
+      "1962to1970": 44,
+      "1971to1981": 176,
+      "1982to1991": 71,
+      "1992to2001": 80,
+      "2002to2011": 100,
+      "after2011": 81
+     },
+     "centralHeating": 1468,
+     "garages": 1143,
+     "total": 1810
+    },
+    "garages": 1161,
+    "centralHeating": 1506,
+    "dwellings": 1955,
+    "footprint": {
+     "under45": 43,
+     "45to64": 85,
+     "65to104": 589,
+     "over104": 1093
+    },
+    "total": 2314
+   }
+  },
+  "erquelinnes": {
+   "nis": "56022",
+   "population": 9941,
+   "populationBefore": 9983,
+   "hectares": 4454,
+   "villages": {
+    "Bersillies-l’Abbaye": {
+     "section": "56022E",
+     "population": 897,
+     "populationBefore": 890,
+     "hectares": 388
+    },
+    "Hantes-Wihéries": {
+     "section": "56022C",
+     "population": 584,
+     "populationBefore": 595,
+     "hectares": 610
+    },
+    "Montignies-Saint-Christophe": {
+     "section": "56022D",
+     "population": 423,
+     "populationBefore": 421,
+     "hectares": 461
+    },
+    "Solre-sur-Sambre": {
+     "section": "56022B",
+     "population": 2731,
+     "populationBefore": 2745,
+     "hectares": 1443
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 1376,
+     "semiDetached": 1534,
+     "detached": 1325,
+     "apartmentBuildings": 54,
+     "shops": 173,
+     "other": 954
+    },
+    "periods": {
+     "before1900": 2376,
+     "1900to1918": 690,
+     "1919to1945": 544,
+     "1946to1961": 341,
+     "1962to1970": 328,
+     "1971to1981": 425,
+     "1982to1991": 130,
+     "1992to2001": 179,
+     "2002to2011": 204,
+     "after2011": 198
+    },
+    "houses": {
+     "periods": {
+      "before1900": 2014,
+      "1900to1918": 589,
+      "1919to1945": 445,
+      "1946to1961": 163,
+      "1962to1970": 219,
+      "1971to1981": 325,
+      "1982to1991": 66,
+      "1992to2001": 132,
+      "2002to2011": 150,
+      "after2011": 132
+     },
+     "centralHeating": 1875,
+     "garages": 2202,
+     "total": 4235
+    },
+    "garages": 2278,
+    "centralHeating": 2013,
+    "dwellings": 4806,
+    "footprint": {
+     "under45": 103,
+     "45to64": 540,
+     "65to104": 1543,
+     "over104": 2049
+    },
+    "total": 5416
+   }
+  },
+  "montigny-le-tilleul": {
+   "nis": "52048",
+   "population": 10110,
+   "populationBefore": 10170,
+   "hectares": 1523,
+   "villages": {
+    "Landelies": {
+     "section": "52048B",
+     "population": 1162,
+     "populationBefore": 1165,
+     "hectares": 390
+    },
+    "Montigny-le-Tilleul": {
+     "section": "52048A",
+     "population": 8946,
+     "populationBefore": 9005,
+     "hectares": 1133
+    }
+   },
+   "stock": {
+    "buildings": {
+     "closed": 753,
+     "semiDetached": 1405,
+     "detached": 2102,
+     "apartmentBuildings": 95,
+     "shops": 73,
+     "other": 526
+    },
+    "periods": {
+     "before1900": 1079,
+     "1900to1918": 371,
+     "1919to1945": 505,
+     "1946to1961": 939,
+     "1962to1970": 570,
+     "1971to1981": 508,
+     "1982to1991": 342,
+     "1992to2001": 311,
+     "2002to2011": 154,
+     "after2011": 175
+    },
+    "houses": {
+     "periods": {
+      "before1900": 968,
+      "1900to1918": 340,
+      "1919to1945": 438,
+      "1946to1961": 830,
+      "1962to1970": 449,
+      "1971to1981": 412,
+      "1982to1991": 275,
+      "1992to2001": 261,
+      "2002to2011": 138,
+      "after2011": 149
+     },
+     "centralHeating": 3139,
+     "garages": 3125,
+     "total": 4260
+    },
+    "garages": 3210,
+    "centralHeating": 3278,
+    "dwellings": 4982,
+    "footprint": {
+     "under45": 75,
+     "45to64": 373,
+     "65to104": 1408,
+     "over104": 2404
+    },
+    "total": 4954
+   }
+  }
+ }
+}
