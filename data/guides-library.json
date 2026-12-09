@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedOn": "2026-12-07",
+  "updatedOn": "2026-12-09",
   "about": "Bibliothèque de guides pratiques pour vendeurs en Wallonie, classés par thème. Chaque règle, taux ou délai est appuyé sur une source officielle listée dans sources ; aucun auteur n’est nommé avant validation. Les points à faire relire sont suivis hors du dépôt.",
   "guides": [
     {
@@ -15576,6 +15576,452 @@
         [
           "Connexion Immo — avant-première",
           "https://connexionimmo.be/fr/avant-premiere/"
+        ]
+      ]
+    },
+    {
+      "slug": "deces-acheteur-avant-acte",
+      "theme": "cas",
+      "short": "Si l’acheteur décède avant l’acte",
+      "teaser": "Entre le compromis et l’acte, le décès d’un acheteur : engagement des héritiers, assurance décès accidentel, achat à deux et nouveau calendrier.",
+      "title": "Décès de l’acheteur avant l’acte | Martin Snauwaert",
+      "h1": "L’acheteur décède entre le compromis et l’acte : ce qui se passe",
+      "description": "Décès de l’acheteur avant l’acte notarié en Wallonie : héritiers et ayants droit engagés, assurance décès accidentel du compromis, co-acheteur survivant.",
+      "eyebrow": "Cas particulier · décès de l’acheteur",
+      "intro": "Quelques semaines séparent le compromis de l’acte chez le notaire. Si l’un des acheteurs décède pendant cette période, la vente suit un chemin prévu par le compromis lui-même. Voici comment elle se poursuit, et ce qui protège la famille de l’acheteur comme le vendeur.",
+      "updatedOn": "2026-12-09",
+      "author": null,
+      "related": [
+        "vendre-maison",
+        "agent"
+      ],
+      "sections": [
+        {
+          "h2": "La vente est formée dès le compromis",
+          "p": [
+            "Dès qu’il existe un accord sur le bien et sur le prix, la vente est conclue : l’acte notarié vient ensuite la constater et la rendre opposable à tous. Le décès d’un acheteur après la signature du compromis laisse donc la vente en place.",
+            "Le modèle de compromis des notaires pour la Wallonie le dit expressément : chaque signataire s’engage « personnellement et de manière solidaire » avec les autres, et engage « ses héritiers et ayants droit de manière indivisible » aux obligations du compromis. Ce sont donc les héritiers de l’acheteur qui prennent sa place pour mener l’achat jusqu’à l’acte."
+          ],
+          "more": [
+            "Le compromis de vente",
+            "/guides/compromis-de-vente/"
+          ]
+        },
+        {
+          "h2": "L’assurance décès accidentel liée au compromis",
+          "p": [
+            "Le modèle wallon prévoit une assurance gratuite pour l’acheteur en cas de décès accidentel, c’est-à-dire causé par un événement soudain et involontaire, extérieur à la personne. Elle verse aux héritiers de quoi financer la part de l’acheteur décédé et permet ainsi à la famille de mener l’achat à son terme."
+          ],
+          "list": [
+            "Compromis signé en étude notariale : la garantie couvre la part du ou des acheteurs décédés dans le prix, déduction faite des sommes déjà versées, augmentée des frais, droits et honoraires, avec un maximum de 250 000 euros. Elle court de la signature du compromis jusqu’à l’acte, pendant 4 mois au plus après le compromis ou la réalisation des conditions suspensives. Une garantie d’au moins 5 % du prix est versée sur le compte de tiers du notaire.",
+            "Compromis signé en agence : la couverture s’applique lorsque l’agent y a souscrit et que le compromis mentionne son numéro d’adhésion. Le capital couvre le solde de la part de l’acheteur décédé, jusqu’à 90 % du prix, majoré des frais, avec un maximum de 250 000 euros, pendant 123 jours au plus. La garantie d’au moins 2 500 euros est payée dans les 10 jours ouvrables, et l’acte se signe dans les 4 mois qui suivent le décès, 6 mois lorsque des enfants mineurs sont concernés."
+          ],
+          "after": "Cette assurance vise le décès par accident. Pour un décès dû à la maladie, la suite se règle avec les héritiers et les notaires, comme décrit ci-dessous."
+        },
+        {
+          "h2": "Les héritiers de l’acheteur prennent position",
+          "p": [
+            "Les héritiers choisissent d’abord s’ils acceptent la succession, purement et simplement ou sous bénéfice d’inventaire, ou s’ils y renoncent : personne n’est obligé d’accepter une succession, et ce choix est définitif. Ceux qui acceptent reprennent l’engagement d’acheter. Le notaire de la famille établit l’acte d’hérédité qui désigne les héritiers appelés à signer.",
+            "Lorsqu’un héritier est mineur, ses parents ou son tuteur agissent en son nom, avec l’autorisation du juge de paix pour prendre position sur la succession. Le calendrier tient compte de cette étape."
+          ],
+          "more": [
+            "Les ayants droit : qui signe pour un défunt",
+            "/guides/ayants-droit-vente-immobiliere/"
+          ]
+        },
+        {
+          "h2": "Achat à deux : le co-acheteur reste engagé",
+          "p": [
+            "Lorsque deux personnes achètent ensemble, chacune s’est engagée de manière solidaire. Le co-acheteur survivant poursuit l’achat avec les héritiers de la personne décédée, qui reprennent sa part. Le financement se revoit alors avec le prêteur : le notaire de l’acheteur et la banque examinent ensemble la situation nouvelle.",
+            "Si le compromis contient encore une condition suspensive de financement en cours, son sort s’examine avec les deux notaires, à la lumière des termes exacts de la clause."
+          ]
+        },
+        {
+          "h2": "Après l’acte : protéger celui qui reste",
+          "p": [
+            "Le décès avant l’acte est rare ; il rappelle aux couples qui achètent l’intérêt de penser à la protection du survivant. Des partenaires non mariés peuvent prévoir dans l’acte d’achat une clause d’accroissement, aussi appelée clause de tontine : au premier décès, la part du défunt revient au partenaire survivant, qui est censé avoir acheté seul dès l’origine. La clause peut porter sur la pleine propriété ou sur l’usufruit.",
+            "Ce choix se discute avec le notaire avant l’acte, qui en présente aussi les conséquences fiscales selon la situation du couple."
+          ]
+        },
+        {
+          "h2": "Côté vendeur : un nouveau calendrier",
+          "p": [
+            "Pour le vendeur, la vente reste acquise et la garantie versée reste consignée chez le notaire. Le modèle de compromis prévoit un acte dans les 4 mois ; un décès conduit souvent à convenir ensemble d’une nouvelle date, le temps que la succession de l’acheteur s’organise. Le vendeur garde l’assurance incendie du bien jusqu’à l’acte, comme le prévoit le compromis.",
+            "Si les héritiers ne poursuivent pas l’achat, les règles du compromis en cas de manquement s’appliquent, et une fin de vente d’un commun accord reste souvent la voie la plus sereine. Les notaires conseillent chacun sur la formule adaptée."
+          ],
+          "more": [
+            "Quand l’acheteur ne va pas au bout",
+            "/guides/acheteur-se-retire/"
+          ]
+        },
+        {
+          "h2": "Martin dans ces moments-là",
+          "p": [
+            "Martin fait le lien, avec tact, entre la famille de l’acheteur, le vendeur et les deux notaires. Il vérifie dès le compromis la façon dont l’assurance décès accidentel s’applique, tient chacun informé du calendrier et, grâce à son réseau de notaires et de professionnels du secteur, aide à trouver rapidement le bon interlocuteur."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La vente est-elle annulée si l’acheteur décède avant l’acte ?",
+          "Le compromis engage les héritiers et ayants droit de l’acheteur : la vente se poursuit avec eux, selon leur choix sur la succession et les termes du compromis."
+        ],
+        [
+          "L’assurance décès du compromis joue-t-elle en cas de maladie ?",
+          "Elle couvre le décès accidentel, causé par un événement soudain et involontaire. Le notaire remet les conditions générales de la police sur demande."
+        ],
+        [
+          "Le vendeur peut-il revendre à quelqu’un d’autre ?",
+          "Tant que la vente n’est pas terminée d’un commun accord ou par la procédure prévue au compromis, le bien reste vendu à l’acheteur et à ses héritiers. Parlez-en à votre notaire avant tout nouvel engagement."
+        ]
+      ],
+      "sources": [
+        [
+          "Notaire.be — Modèle de compromis de vente en langage clair, Région wallonne (V.15)",
+          "https://www.notaire.be/sites/default/files/files/2026-04/Mod%C3%A8le%20Langage%20Clair%20-%20bien%20situ%C3%A9%20en%20R%C3%A9gion%20wallonne.pdf"
+        ],
+        [
+          "Notaire.be — Signer le compromis de vente",
+          "https://www.notaire.be/immobilier/acheter-un-bien/signer-le-compromis-de-vente"
+        ],
+        [
+          "Notaire.be — Accepter ou renoncer à une succession",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces/accepter-ou-renoncer-une-succession"
+        ],
+        [
+          "Notaire.be — En quoi consiste une clause d’accroissement lors de l’achat d’un bien immobilier ?",
+          "https://www.notaire.be/faq/immobilier/en-quoi-consiste-une-clause-d-accroissement-lors-de-l-achat-d-un-bien-immobilier"
+        ]
+      ]
+    },
+    {
+      "slug": "deces-vendeur-avant-acte",
+      "theme": "cas",
+      "short": "Si le vendeur décède avant l’acte",
+      "teaser": "Le compromis est signé, le vendeur décède avant l’acte : les héritiers signent à sa place, avec l’acte d’hérédité et un calendrier adapté.",
+      "title": "Décès du vendeur avant l’acte | Martin Snauwaert",
+      "h1": "Le vendeur décède entre le compromis et l’acte : la vente se poursuit",
+      "description": "Décès du vendeur avant l’acte notarié en Wallonie : héritiers engagés par le compromis, acte d’hérédité, héritier mineur, assurance et nouvelle date d’acte.",
+      "eyebrow": "Cas particulier · décès du vendeur",
+      "intro": "Une vente engagée par un parent âgé, puis un décès avant la signature chez le notaire : la situation arrive, et le compromis l’a prévue. L’acheteur garde son achat, et les héritiers terminent la vente à la place du défunt.",
+      "updatedOn": "2026-12-09",
+      "author": null,
+      "related": [
+        "vendre-maison",
+        "estimation"
+      ],
+      "sections": [
+        {
+          "h2": "Les héritiers reprennent l’engagement",
+          "p": [
+            "Le compromis signé vaut vente. Dans le modèle des notaires pour la Wallonie, chaque signataire engage « ses héritiers et ayants droit de manière indivisible » aux obligations du compromis. Au décès du vendeur, ses héritiers lui succèdent dans la vente : ils signent l’acte et reçoivent le prix, qui entre dans la succession.",
+            "L’acheteur, de son côté, conserve tous ses droits : il achète le bien aux conditions convenues, sans renégociation."
+          ]
+        },
+        {
+          "h2": "Identifier qui signe l’acte",
+          "p": [
+            "Le notaire de la famille identifie les héritiers. Depuis juillet 2022, un acte d’hérédité immobilier est établi lorsque des héritiers vendent un bien immobilier du défunt. L’acte d’hérédité est de toute façon établi par un notaire lorsque le défunt avait fait un testament, signé un contrat de mariage, ou lorsqu’un héritier est mineur ou protégé.",
+            "Chaque héritier signe ensuite l’acte de vente, en personne ou par procuration. Un héritier qui vit loin peut ainsi participer sans se déplacer."
+          ],
+          "more": [
+            "Les ayants droit : qui signe pour un défunt",
+            "/guides/ayants-droit-vente-immobiliere/"
+          ]
+        },
+        {
+          "h2": "Les étapes, dans l’ordre",
+          "steps": [
+            [
+              "Prévenir les notaires",
+              "Les notaires du vendeur et de l’acheteur sont informés ; la garantie reste consignée sur le compte de tiers."
+            ],
+            [
+              "Garder le bien assuré",
+              "Le vendeur reste responsable des risques jusqu’à l’acte : les héritiers veillent à ce que l’assurance incendie continue de couvrir la maison."
+            ],
+            [
+              "Établir l’acte d’hérédité",
+              "Le notaire désigne les héritiers et vérifie les autorisations nécessaires lorsqu’un héritier est mineur ou protégé."
+            ],
+            [
+              "Fixer une nouvelle date",
+              "Vendeurs et acheteur conviennent d’une date d’acte réaliste, au besoin au-delà des 4 mois prévus au compromis."
+            ],
+            [
+              "Signer et répartir",
+              "Les héritiers signent l’acte ; le prix rejoint la succession et se partage selon les règles successorales."
+            ]
+          ]
+        },
+        {
+          "h2": "Un héritier mineur ou protégé",
+          "p": [
+            "Lorsqu’un héritier est mineur, ses parents ou son tuteur le représentent, et le juge de paix intervient pour l’autoriser à prendre position sur la succession. Pour une personne protégée, c’est son administrateur qui agit, dans le cadre fixé par le juge. Le notaire indique les démarches propres au dossier et les intègre au calendrier de l’acte."
+          ],
+          "more": [
+            "Vendre un bien dont un héritier est mineur",
+            "/guides/vendre-bien-heritier-mineur/"
+          ]
+        },
+        {
+          "h2": "La déclaration de succession",
+          "p": [
+            "La déclaration de succession se dépose dans les 4 mois du décès lorsqu’il a eu lieu en Belgique. Le notaire y décrit la vente en cours et la façon dont le prix revient aux héritiers. Organiser l’acte de vente et la succession avec le même notaire facilite les deux démarches."
+          ],
+          "more": [
+            "Les droits de succession en Wallonie",
+            "/guides/droits-succession-wallonie/"
+          ]
+        },
+        {
+          "h2": "Martin aux côtés de la famille",
+          "p": [
+            "Martin reste l’interlocuteur de l’acheteur et des héritiers. Il rassemble les documents déjà réunis pour le compromis, transmet au notaire les coordonnées de chacun, organise si besoin un dernier passage dans la maison et garde le calendrier à jour jusqu’à la remise des clés."
+          ],
+          "more": [
+            "La remise des clés",
+            "/guides/remise-des-cles/"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Les héritiers peuvent-ils renoncer à la vente signée par leur parent ?",
+          "Le compromis les engage dès lors qu’ils acceptent la succession. La vente se poursuit avec eux aux conditions signées."
+        ],
+        [
+          "L’acheteur doit-il attendre la fin de la succession ?",
+          "Il attend surtout l’acte d’hérédité, qui désigne les héritiers appelés à signer. Les notaires fixent ensuite une date d’acte avec tout le monde."
+        ],
+        [
+          "Qui paie l’assurance de la maison en attendant l’acte ?",
+          "Le compromis laisse les risques au vendeur jusqu’à l’acte : la succession maintient l’assurance incendie jusqu’à cette date."
+        ]
+      ],
+      "sources": [
+        [
+          "Notaire.be — Modèle de compromis de vente en langage clair, Région wallonne (V.15)",
+          "https://www.notaire.be/sites/default/files/files/2026-04/Mod%C3%A8le%20Langage%20Clair%20-%20bien%20situ%C3%A9%20en%20R%C3%A9gion%20wallonne.pdf"
+        ],
+        [
+          "Notaire.be — Vendre les biens immobiliers de la succession",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces/vendre-les-biens-immobiliers-de-la-succession"
+        ],
+        [
+          "Notaire.be — Qu’est-ce qu’un acte et un certificat d’hérédité ?",
+          "https://www.notaire.be/faq/heritage/quest-ce-quun-acte-et-un-certificat-dheredite"
+        ],
+        [
+          "Notaire.be — Procédure après décès",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces"
+        ]
+      ]
+    },
+    {
+      "slug": "ayants-droit-vente-immobiliere",
+      "theme": "cas",
+      "short": "Les ayants droit : qui signe pour un défunt",
+      "teaser": "Héritiers, légataires, conjoint survivant : qui sont les ayants droit, comment ils prouvent leur qualité et comment ils vendent ou achètent à la place d’un défunt.",
+      "title": "Ayants droit et vente immobilière | Martin Snauwaert",
+      "h1": "Les ayants droit dans une vente immobilière : qui sont-ils, que signent-ils ?",
+      "description": "Ayants droit et vente d’un bien en Wallonie : héritiers et légataires, acte ou certificat d’hérédité, acceptation de la succession, signature de l’acte.",
+      "eyebrow": "Cas particulier · ayants droit",
+      "intro": "Les compromis mentionnent les « héritiers et ayants droit » des signataires. L’expression désigne les personnes qui reprennent les droits et les engagements d’un défunt. Savoir qui elles sont, et comment elles le prouvent, permet de préparer sereinement une vente touchée par un décès.",
+      "updatedOn": "2026-12-09",
+      "author": null,
+      "related": [
+        "estimation",
+        "vendre-maison"
+      ],
+      "sections": [
+        {
+          "h2": "Qui sont les ayants droit ?",
+          "p": [
+            "Un ayant droit tient ses droits d’une autre personne. Au décès, ce sont avant tout :"
+          ],
+          "list": [
+            "les héritiers légaux, qui succèdent au défunt en raison de leur lien de parenté ou de mariage : enfants, conjoint survivant, parents, frères et sœurs, selon l’ordre fixé par la loi ;",
+            "les légataires, désignés par un testament, pour tout ou partie des biens ;",
+            "le cohabitant légal survivant, qui reçoit l’usufruit du logement familial."
+          ],
+          "after": "Dans une vente, les ayants droit d’un signataire décédé reprennent ses engagements : ceux du vendeur s’il vendait, ceux de l’acheteur s’il achetait."
+        },
+        {
+          "h2": "Accepter, accepter sous bénéfice d’inventaire ou renoncer",
+          "p": [
+            "Chaque héritier choisit librement sa position sur la succession. L’acceptation pure et simple ne demande aucune formalité et peut résulter d’un simple geste, comme payer une facture du défunt. L’acceptation sous bénéfice d’inventaire passe par le notaire et limite les dettes à ce que la succession contient. La renonciation se fait aussi devant notaire. Ce choix est définitif : prenez le temps d’en parler avec votre notaire avant de poser un acte sur le bien.",
+            "Le modèle de compromis wallon fait d’ailleurs déclarer au vendeur que le bien ne dépend pas d’une succession acceptée sous bénéfice d’inventaire, car la vente suit alors des règles propres."
+          ],
+          "more": [
+            "Accepter ou renoncer à une succession avec une maison",
+            "/guides/renoncer-succession-maison/"
+          ]
+        },
+        {
+          "h2": "Prouver sa qualité d’héritier",
+          "p": [
+            "Deux documents existent. Le certificat d’hérédité est délivré par le Bureau Sécurité juridique du SPF Finances pour un dossier simple : pas de testament, pas de contrat de mariage, aucun héritier mineur ou protégé. L’acte d’hérédité est établi par un notaire, et il est le seul possible dès que le dossier comporte l’une de ces particularités.",
+            "Pour vendre un bien immobilier du défunt, les héritiers font établir un acte d’hérédité immobilier par le notaire, exigé depuis juillet 2022. Il sert de base à l’acte de vente."
+          ]
+        },
+        {
+          "h2": "Signer à plusieurs",
+          "p": [
+            "Tous les héritiers propriétaires signent la vente, ou donnent procuration à l’un d’eux ou à un collaborateur du notaire. Lorsqu’un conjoint survivant est usufruitier et que les enfants sont nus-propriétaires, la vente de la pleine propriété réunit leurs signatures à tous.",
+            "Désigner un interlocuteur parmi les héritiers simplifie l’organisation : il suit les visites, l’assurance et les relevés de compteurs, et relaie les informations aux autres."
+          ],
+          "more": [
+            "Vendre un bien en indivision",
+            "/guides/vendre-bien-indivision/"
+          ]
+        },
+        {
+          "h2": "Le rôle de Martin",
+          "p": [
+            "Une estimation ne vaut pas prise de position sur la succession : Martin peut visiter le bien et remettre un avis de valeur aux héritiers pour les aider à décider avec leur notaire. Une fois les ayants droit identifiés, il organise la vente en rendant compte à chacun, et peut orienter la famille vers les professionnels de son réseau : certificateur PEB, contrôle électrique, géomètre."
+          ],
+          "more": [
+            "Le réseau de professionnels pour votre vente",
+            "/guides/reseau-professionnels-vente/"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Un légataire est-il un ayant droit ?",
+          "Oui : la personne désignée par un testament reçoit les biens qui lui sont légués et, dans une vente en cours, les droits et engagements qui s’y rattachent."
+        ],
+        [
+          "Le certificat d’hérédité suffit-il pour vendre la maison ?",
+          "La vente d’un bien immobilier du défunt s’appuie sur un acte d’hérédité immobilier établi par le notaire."
+        ],
+        [
+          "Faire estimer la maison vaut-il acceptation de la succession ?",
+          "Une estimation est un acte d’information. Pour tout autre geste sur le bien, demandez d’abord conseil à votre notaire."
+        ]
+      ],
+      "sources": [
+        [
+          "Notaire.be — Procédure après décès",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces"
+        ],
+        [
+          "Notaire.be — Accepter ou renoncer à une succession",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces/accepter-ou-renoncer-une-succession"
+        ],
+        [
+          "Notaire.be — Qu’est-ce qu’un acte et un certificat d’hérédité ?",
+          "https://www.notaire.be/faq/heritage/quest-ce-quun-acte-et-un-certificat-dheredite"
+        ],
+        [
+          "Notaire.be — Vendre les biens immobiliers de la succession",
+          "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces/vendre-les-biens-immobiliers-de-la-succession"
+        ],
+        [
+          "Notaire.be — Modèle de compromis de vente en langage clair, Région wallonne (V.15)",
+          "https://www.notaire.be/sites/default/files/files/2026-04/Mod%C3%A8le%20Langage%20Clair%20-%20bien%20situ%C3%A9%20en%20R%C3%A9gion%20wallonne.pdf"
+        ]
+      ]
+    },
+    {
+      "slug": "sinistre-entre-compromis-et-acte",
+      "theme": "cas",
+      "short": "Un sinistre avant l’acte",
+      "teaser": "Incendie, tempête ou dégât des eaux entre le compromis et l’acte : le vendeur reste responsable des risques, l’assurance reste active, et la suite se règle avec les notaires.",
+      "title": "Sinistre entre compromis et acte | Martin Snauwaert",
+      "h1": "Un sinistre entre le compromis et l’acte : qui assure, qui répare ?",
+      "description": "Incendie, tempête ou dégât des eaux avant l’acte notarié en Wallonie : risques à charge du vendeur jusqu’à l’acte, assurance incendie, occupation anticipée.",
+      "eyebrow": "Cas particulier · sinistre avant l’acte",
+      "intro": "Entre le compromis et l’acte, la maison reste sous la responsabilité de son vendeur. Le compromis organise clairement cette période : il suffit de garder l’assurance active et de prévenir tout le monde rapidement pour traverser un sinistre avec méthode.",
+      "updatedOn": "2026-12-09",
+      "author": null,
+      "related": [
+        "vendre-maison",
+        "agent"
+      ],
+      "sections": [
+        {
+          "h2": "Les risques restent au vendeur jusqu’à l’acte",
+          "p": [
+            "Le modèle de compromis des notaires pour la Wallonie est explicite : « le vendeur reste responsable des risques liés au bien jusqu’à la signature de l’acte ». Pour une maison, il déclare que le bien est assuré contre l’incendie et les risques connexes, et s’engage à maintenir ce contrat jusqu’au jour de l’acte. L’acheteur s’assure à partir de la signature de l’acte.",
+            "Pour un appartement, l’assurance incendie est souscrite par la copropriété ; les primes sont comprises dans les charges."
+          ]
+        },
+        {
+          "h2": "Si un dommage survient",
+          "steps": [
+            [
+              "Mettre en sécurité",
+              "Les premières mesures limitent les dégâts : bâcher une toiture, couper l’eau, faire sécuriser l’installation électrique."
+            ],
+            [
+              "Déclarer à l’assureur",
+              "Le vendeur déclare le sinistre dans les délais de son contrat, avec photos et factures."
+            ],
+            [
+              "Informer l’acheteur et les notaires",
+              "Une information rapide et écrite permet de décider ensemble de la suite."
+            ],
+            [
+              "Convenir de la suite",
+              "Réparation avant l’acte, indemnité d’assurance prise en compte dans l’accord, ou nouvelle date d’acte : les notaires conseillent la formule adaptée au dommage."
+            ]
+          ]
+        },
+        {
+          "h2": "Une occupation avant l’acte",
+          "p": [
+            "Les notaires conseillent de remettre les clés à la signature de l’acte. Lorsque les parties conviennent malgré tout d’une entrée dans les lieux plus tôt, le compromis prévoit que l’occupant couvre sa responsabilité par une assurance incendie et risques connexes. Un état des lieux d’entrée et les relevés de compteurs complètent utilement l’accord."
+          ],
+          "more": [
+            "La remise des clés",
+            "/guides/remise-des-cles/"
+          ]
+        },
+        {
+          "h2": "Une maison inoccupée pendant la vente",
+          "p": [
+            "Une maison vide pendant quelques mois se surveille : chauffage hors gel, passages réguliers, relève du courrier. Vérifiez auprès de votre assureur les conditions prévues en cas d’inoccupation et signalez-lui la vente en cours. Ces gestes simples protègent le bien jusqu’au jour de l’acte."
+          ],
+          "more": [
+            "Assurance habitation et vente",
+            "/guides/assurance-habitation-vente/"
+          ]
+        },
+        {
+          "h2": "L’accompagnement de Martin",
+          "p": [
+            "Martin aide le vendeur à constituer le dossier du sinistre, informe l’acheteur avec précision et peut faire appel aux entrepreneurs et experts de son réseau pour des devis rapides. Il coordonne ensuite avec les deux notaires la solution retenue et la date de l’acte."
+          ],
+          "more": [
+            "Vendre après un sinistre",
+            "/guides/vendre-apres-sinistre/"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Le vendeur peut-il résilier son assurance dès le compromis ?",
+          "Le compromis prévoit le maintien de l’assurance jusqu’au jour de l’acte ; le vendeur peut y mettre fin à partir de la signature de l’acte."
+        ],
+        [
+          "L’acheteur doit-il s’assurer avant l’acte ?",
+          "Il s’assure à partir de l’acte. S’il occupe le bien plus tôt, il couvre sa responsabilité d’occupant dès son entrée dans les lieux."
+        ],
+        [
+          "Le prix change-t-il après un sinistre ?",
+          "La suite se convient entre vendeur et acheteur, avec les notaires : réparation, prise en compte de l’indemnité d’assurance ou adaptation de l’accord, selon l’ampleur du dommage."
+        ]
+      ],
+      "sources": [
+        [
+          "Notaire.be — Modèle de compromis de vente en langage clair, Région wallonne (V.15)",
+          "https://www.notaire.be/sites/default/files/files/2026-04/Mod%C3%A8le%20Langage%20Clair%20-%20bien%20situ%C3%A9%20en%20R%C3%A9gion%20wallonne.pdf"
+        ],
+        [
+          "Notaire.be — Signer le compromis de vente",
+          "https://www.notaire.be/immobilier/acheter-un-bien/signer-le-compromis-de-vente"
         ]
       ]
     }

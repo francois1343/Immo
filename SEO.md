@@ -119,3 +119,9 @@ Familles nouvelles ou rouvertes :
 - `service-commune` pour les nouvelles prestations : un bloc de chiffres du parc immobilier propre à chaque commune.
 
 Un village sans section statistique propre (Fourbechies, Beignée) n’a pas de chiffre. Le réseau professionnel de Martin (certificateur PEB, contrôle électrique, géomètre, notaire, entrepreneurs) est mentionné là où il sert, sans nommer de partenaire.
+
+## Les cas particuliers (9 décembre 2026, branche `feat/landing-300`)
+
+Un thème `cas` (« Les cas particuliers ») rejoint la bibliothèque de guides, avec quatre guides : décès de l’acheteur avant l’acte, décès du vendeur avant l’acte, les ayants droit, un sinistre entre le compromis et l’acte. Chaque règle vient du modèle de compromis wallon des notaires (V.15) ou de notaire.be, cités dans `sources`.
+
+Sur `/guides/`, le thème porte une phrase d’introduction (`THEME_LEADS` dans `scripts/pages/render.cjs`) et renvoie aussi à des guides d’autres thèmes qui relèvent des mêmes situations (`THEME_ALSO` : préemption, acheteur qui se retire, conjoint survivant, héritier mineur, etc.), sans les déplacer. Le build refuse un guide inconnu dans cette liste.

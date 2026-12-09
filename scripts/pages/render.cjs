@@ -532,16 +532,38 @@ const THEMES = {
   prix: "Prix, estimation et négociation",
   vente: "Mise en vente et signature",
   famille: "Famille et situations de vie",
+  cas: "Les cas particuliers",
   fiscalite: "Fiscalité, frais et financement",
   biens: "Biens particuliers",
   acheteurs: "Les acheteurs et vos choix de vente",
 };
+/* A theme may introduce itself and point to guides of other themes that
+   belong to it as well: the guides keep their own theme, nothing moves. */
+const THEME_LEADS = {
+  cas: "Un décès avant l’acte, un sinistre, un droit de préemption : des situations rares, que le compromis et la loi ont prévues. Voici comment chacune se règle.",
+};
+const THEME_ALSO = {
+  cas: [
+    "acheteur-se-retire",
+    "droit-preemption-wallonie",
+    "conjoint-survivant-logement",
+    "renoncer-succession-maison",
+    "vendre-bien-heritier-mineur",
+    "vendre-bien-personne-protegee",
+    "vendre-bien-indivision",
+    "vendre-maison-viager",
+    "vendre-apres-sinistre",
+  ],
+};
+const alsoOf = (ctx, theme) =>
+  (THEME_ALSO[theme] || []).map((slug) => ctx.data.guides.find((x) => x.slug === slug)).filter(Boolean);
 function guide(ctx, g) {
   const src = (g.sources || []).map(([label, url]) => `<li>${ext(url, label)}</li>`);
   const related = ctx.data.services.filter((s) => (g.related || []).includes(s.id)).map((s) => [`/${s.slug}/`, s.label]);
   /* A guide of the library links to its own theme; the first guides keep linking to each other. */
   const others = ctx.data.guides
     .filter((x) => x.slug !== g.slug && (x.theme || null) === (g.theme || null))
+    .concat(alsoOf(ctx, g.theme).filter((x) => x.slug !== g.slug))
     .map((x) => [`/guides/${x.slug}/`, x.short || x.h1]);
   const body = editorialBody(ctx, g.sections);
   return `${intro({ eyebrow: g.eyebrow || "Guide vendeur", h1: g.h1, lead: g.intro })}
@@ -563,8 +585,11 @@ ${Object.entries(THEMES)
   .map(([id, label]) => [id, label, ctx.data.guides.filter((g) => g.theme === id)])
   .filter(([, , rows]) => rows.length)
   .map(([id, label, rows]) => `<div class="content wide"><section class="block" aria-labelledby="theme-${id}"><h2 id="theme-${id}">${esc(label)}</h2>
-${linkGrid(rows.map((g) => [`/guides/${g.slug}/`, g.short || g.h1, g.teaser || ""]), "guides")}
-</section></div>`)
+${THEME_LEADS[id] ? `<p>${esc(THEME_LEADS[id])}</p>
+` : ""}${linkGrid(rows.map((g) => [`/guides/${g.slug}/`, g.short || g.h1, g.teaser || ""]), "guides")}
+${alsoOf(ctx, id).length ? `<p class="section-more">Aussi dans ces situations :</p>
+${chips(alsoOf(ctx, id).map((g) => [`/guides/${g.slug}/`, g.short || g.h1]))}
+` : ""}</section></div>`)
   .join("\n")}
 ${
   ctx.has(T.INDEX)
@@ -705,4 +730,4 @@ ${cta(`Votre maison ${place.a}`, "Martin situe votre bien parmi ceux du secteur,
 </div>`;
   return { html, facts: 2 + Math.min(villages.length, 4) + 4 };
 }
-module.exports = { THEMES, housing, serviceHub, serviceCommune, serviceLocality, commune, locality, guide, guideIndex, article, articleIndex, frDate, esc, faq, linkGrid, chips, intro, cta };
+module.exports = { THEMES, THEME_ALSO, housing, serviceHub, serviceCommune, serviceLocality, commune, locality, guide, guideIndex, article, articleIndex, frDate, esc, faq, linkGrid, chips, intro, cta };

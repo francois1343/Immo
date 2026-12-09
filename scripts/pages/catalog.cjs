@@ -49,6 +49,9 @@ function validate({ zones, services, guides, local, articles = [], seasons }) {
     seen.add(g.slug);
     if (g.theme && !R.THEMES[g.theme]) throw Error("guides : thème inconnu : " + g.theme + " (" + g.slug + ")");
   }
+  for (const [theme, rows] of Object.entries(R.THEME_ALSO))
+    for (const slug of rows)
+      if (!seen.has(slug)) throw Error("guides : thème " + theme + " : guide inconnu : " + slug);
   /* Local facts may only describe a configured commune and a targeted locality. */
   for (const [id, L] of Object.entries(local.communes || {})) {
     const c = zones.communes.find((x) => x.id === id);
