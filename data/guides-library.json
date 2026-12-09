@@ -15608,6 +15608,16 @@
           ]
         },
         {
+          "h2": "Et si le décès survient avant le compromis ?",
+          "p": [
+            "Une offre écrite acceptée sans réserve forme déjà la vente : les notaires rappellent qu’une offre engage celui qui la signe. Si l’acheteur décède entre l’acceptation de son offre et le compromis, ses héritiers reprennent donc, en principe, l’engagement, sous réserve des conditions écrites dans l’offre, comme l’obtention d’un crédit. Le compromis rédigé ensuite les désigne comme acheteurs."
+          ],
+          "more": [
+            "L’offre d’achat en Belgique",
+            "/guides/offre-achat-belgique/"
+          ]
+        },
+        {
           "h2": "L’assurance décès accidentel liée au compromis",
           "p": [
             "Le modèle wallon prévoit une assurance gratuite pour l’acheteur en cas de décès accidentel, c’est-à-dire causé par un événement soudain et involontaire, extérieur à la personne. Elle verse aux héritiers de quoi financer la part de l’acheteur décédé et permet ainsi à la famille de mener l’achat à son terme."
@@ -15621,7 +15631,7 @@
         {
           "h2": "Les héritiers de l’acheteur prennent position",
           "p": [
-            "Les héritiers choisissent d’abord s’ils acceptent la succession, purement et simplement ou sous bénéfice d’inventaire, ou s’ils y renoncent : personne n’est obligé d’accepter une succession, et ce choix est définitif. Ceux qui acceptent reprennent l’engagement d’acheter. Le notaire de la famille établit l’acte d’hérédité qui désigne les héritiers appelés à signer.",
+            "Les héritiers choisissent d’abord s’ils acceptent la succession, purement et simplement ou sous bénéfice d’inventaire, ou s’ils y renoncent : personne n’est obligé d’accepter une succession, et ce choix est définitif. Ceux qui acceptent reprennent l’engagement d’acheter. Le notaire établit ensuite qui sont les héritiers appelés à signer, par un acte d’hérédité, ou par un certificat d’hérédité du SPF Finances dans un dossier simple.",
             "Lorsqu’un héritier est mineur, ses parents ou son tuteur agissent en son nom, avec l’autorisation du juge de paix pour prendre position sur la succession. Le calendrier tient compte de cette étape."
           ],
           "more": [
@@ -15689,6 +15699,10 @@
           "https://www.notaire.be/heritage-et-donations/heritage/procedure-apres-deces/accepter-ou-renoncer-une-succession"
         ],
         [
+          "Notaire.be — Qu’est-ce qu’un acte et un certificat d’hérédité ?",
+          "https://www.notaire.be/faq/heritage/quest-ce-quun-acte-et-un-certificat-dheredite"
+        ],
+        [
           "Notaire.be — En quoi consiste une clause d’accroissement lors de l’achat d’un bien immobilier ?",
           "https://www.notaire.be/faq/immobilier/en-quoi-consiste-une-clause-d-accroissement-lors-de-l-achat-d-un-bien-immobilier"
         ]
@@ -15707,8 +15721,8 @@
       "updatedOn": "2026-12-09",
       "author": null,
       "related": [
-        "vendre-maison",
-        "estimation"
+        "vendre-maison-heritee",
+        "vendre-maison"
       ],
       "sections": [
         {
@@ -15716,6 +15730,16 @@
           "p": [
             "Le compromis signé vaut vente. Dans le modèle des notaires pour la Wallonie, chaque signataire engage « ses héritiers et ayants droit de manière indivisible » aux obligations du compromis. Au décès du vendeur, ses héritiers lui succèdent dans la vente : ils signent l’acte et reçoivent le prix, qui entre dans la succession.",
             "L’acheteur, de son côté, conserve tous ses droits : il achète le bien aux conditions convenues, sans renégociation."
+          ]
+        },
+        {
+          "h2": "Et si le décès survient avant le compromis ?",
+          "p": [
+            "Une offre acceptée sans réserve par le vendeur forme déjà la vente. Si le vendeur décède après avoir accepté une offre, ses héritiers en reprennent l’engagement et signent le compromis à sa place. Si aucune offre n’a encore été acceptée, les héritiers décident librement de la suite à donner, une fois leur qualité établie par le notaire."
+          ],
+          "more": [
+            "L’offre d’achat en Belgique",
+            "/guides/offre-achat-belgique/"
           ]
         },
         {
@@ -15831,8 +15855,8 @@
       "updatedOn": "2026-12-09",
       "author": null,
       "related": [
-        "estimation",
-        "vendre-maison"
+        "vendre-maison-heritee",
+        "estimation"
       ],
       "sections": [
         {
@@ -16022,6 +16046,123 @@
         [
           "Notaire.be — Signer le compromis de vente",
           "https://www.notaire.be/immobilier/acheter-un-bien/signer-le-compromis-de-vente"
+        ]
+      ]
+    },
+    {
+      "slug": "separation-acheteurs-avant-acte",
+      "theme": "cas",
+      "short": "Les acheteurs se séparent avant l’acte",
+      "teaser": "Un couple achète, puis se sépare entre le compromis et l’acte : engagement des deux acheteurs, financement, reprise par l’un d’eux ou fin d’un commun accord.",
+      "title": "Acheteurs séparés avant l’acte | Martin Snauwaert",
+      "h1": "Le couple acheteur se sépare avant l’acte : les solutions",
+      "description": "Couple qui se sépare entre le compromis et l’acte en Wallonie : engagement solidaire, condition de financement, reprise par l’un, fin de commun accord.",
+      "eyebrow": "Cas particulier · séparation des acheteurs",
+      "intro": "Un compromis signé à deux, puis une séparation avant le rendez-vous chez le notaire : la situation est délicate pour le couple, et le vendeur se demande ce qu’il advient de sa vente. Le compromis donne un cadre clair, et plusieurs issues sont possibles.",
+      "updatedOn": "2026-12-09",
+      "author": null,
+      "related": [
+        "vendre-maison",
+        "agent"
+      ],
+      "sections": [
+        {
+          "h2": "Les deux acheteurs restent engagés",
+          "p": [
+            "Dès le compromis signé sans condition, la vente est définitive. Dans le modèle des notaires pour la Wallonie, chaque signataire s’engage « personnellement et de manière solidaire » avec les autres personnes qui s’engagent avec lui. Pour le vendeur, cela veut dire que chacun des deux acheteurs répond de l’achat tout entier : la séparation du couple laisse la vente en place.",
+            "Le couple a donc tout intérêt à en parler tôt avec son notaire, et le vendeur à être informé rapidement : plus la situation est connue tôt, plus les solutions sont nombreuses."
+          ],
+          "more": [
+            "Le compromis de vente",
+            "/guides/compromis-de-vente/"
+          ]
+        },
+        {
+          "h2": "La condition suspensive de financement",
+          "p": [
+            "Lorsque le compromis est conclu sous condition d’obtenir un crédit, l’acheteur met tout en œuvre pour l’obtenir, dans le délai fixé. Si le crédit est refusé, il prévient son notaire dans ce même délai, preuve du refus à l’appui : la vente est alors considérée comme inexistante et la garantie lui est rendue, sous réserve d’une indemnité d’indisponibilité si elle a été convenue.",
+            "Cette clause couvre un refus réel de financement. Acheteurs et vendeur peuvent aussi convenir ensemble de prolonger le délai, par exemple le temps qu’un seul des deux présente sa propre demande de crédit."
+          ],
+          "more": [
+            "Les conditions suspensives",
+            "/guides/conditions-suspensives/"
+          ]
+        },
+        {
+          "h2": "Trois issues possibles",
+          "steps": [
+            [
+              "Acheter à deux, puis réorganiser",
+              "Le couple signe l’acte comme prévu, puis l’un rachète la part de l’autre. Cette reprise demande l’accord du prêteur et donne lieu en Wallonie à un droit de partage de 1 %."
+            ],
+            [
+              "Un seul acheteur reprend l’achat",
+              "Si l’un des deux souhaite acheter seul et obtient son financement, vendeur et acheteurs peuvent s’accorder pour adapter la vente ; les notaires formalisent cet accord à trois."
+            ],
+            [
+              "Mettre fin à la vente d’un commun accord",
+              "Vendeur et acheteurs conviennent par écrit de mettre fin à la vente et règlent le sort de la garantie et d’une éventuelle indemnité ; cet accord évite les conséquences fiscales d’une résolution."
+            ]
+          ],
+          "after": "Le choix dépend des finances de chacun et du souhait du vendeur. Les notaires présentent à chaque partie les effets de la formule retenue."
+        },
+        {
+          "h2": "Le taux réduit des droits d’enregistrement",
+          "p": [
+            "Un achat à deux au taux réduit pour l’habitation propre et unique suppose que les acheteurs remplissent les conditions prévues, dont l’installation dans le bien dans le délai fixé. Lorsque le projet change avant l’acte, le notaire vérifie avec chacun le taux applicable à la nouvelle situation."
+          ],
+          "more": [
+            "Les droits d’enregistrement en Wallonie",
+            "/guides/droits-enregistrement-wallonie/"
+          ]
+        },
+        {
+          "h2": "Côté vendeur : la procédure prévue",
+          "p": [
+            "Si aucune solution n’est trouvée et que l’acte n’est pas signé, le compromis prévoit une mise en demeure, puis le choix entre l’exécution forcée et la résolution de la vente, avec une indemnité forfaitaire, habituellement de 10 % du prix. En pratique, un accord négocié tôt permet le plus souvent de remettre le bien en vente rapidement, ou de signer avec l’un des acheteurs."
+          ],
+          "more": [
+            "Quand l’acheteur ne va pas au bout",
+            "/guides/acheteur-se-retire/"
+          ]
+        },
+        {
+          "h2": "Le rôle de Martin",
+          "p": [
+            "Martin reste l’interlocuteur neutre entre le vendeur et les deux acheteurs. Il clarifie les intentions de chacun, transmet les informations utiles aux notaires et, si la vente doit reprendre, recontacte les candidats intéressés lors des visites. Dans ce type de situation, il recommande à chaque partie de s’appuyer sur son propre notaire."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La séparation permet-elle d’annuler le compromis ?",
+          "Le compromis engage les deux acheteurs de manière solidaire. La vente prend fin seulement par une condition suspensive prévue, un accord avec le vendeur ou la procédure prévue au compromis."
+        ],
+        [
+          "Le vendeur peut-il exiger que l’un des deux achète seul ?",
+          "Chaque acheteur répond de l’achat tout entier. Une vente à un seul des deux se décide d’un commun accord, avec les notaires."
+        ],
+        [
+          "La garantie versée est-elle perdue ?",
+          "Elle reste consignée chez le notaire jusqu’à l’acte, ou jusqu’à ce que son sort soit réglé par l’accord des parties ou selon le compromis."
+        ]
+      ],
+      "sources": [
+        [
+          "Notaire.be — Modèle de compromis de vente en langage clair, Région wallonne (V.15)",
+          "https://www.notaire.be/sites/default/files/files/2026-04/Mod%C3%A8le%20Langage%20Clair%20-%20bien%20situ%C3%A9%20en%20R%C3%A9gion%20wallonne.pdf"
+        ],
+        [
+          "Notaire.be — Signer le compromis de vente",
+          "https://www.notaire.be/immobilier/acheter-un-bien/signer-le-compromis-de-vente"
+        ],
+        [
+          "Notaire.be — Le logement familial en cas de séparation",
+          "https://www.notaire.be/relations-et-vivre-ensemble/separation-et-divorce/le-logement-familial-en-cas-de-separation"
+        ],
+        [
+          "Notaire.be — Acheter à plusieurs : division et indivision",
+          "https://www.notaire.be/immobilier/le-logement-et-la-famille/acheter-plusieurs-division-et-indivision"
         ]
       ]
     }

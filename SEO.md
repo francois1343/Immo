@@ -122,6 +122,6 @@ Un village sans section statistique propre (Fourbechies, Beignée) n’a pas de 
 
 ## Les cas particuliers (9 décembre 2026, branche `feat/landing-300`)
 
-Un thème `cas` (« Les cas particuliers ») rejoint la bibliothèque de guides, avec quatre guides : décès de l’acheteur avant l’acte, décès du vendeur avant l’acte, les ayants droit, un sinistre entre le compromis et l’acte. Chaque règle vient du modèle de compromis wallon des notaires (V.15) ou de notaire.be, cités dans `sources`.
+Un thème `cas` (« Les cas particuliers ») rejoint la bibliothèque de guides, avec cinq guides : décès de l’acheteur avant l’acte, décès du vendeur avant l’acte, les ayants droit, un sinistre entre le compromis et l’acte, la séparation des acheteurs avant l’acte. Les guides sur un décès traitent aussi le décès entre l’offre acceptée et le compromis ; ceux qui concernent une succession sont reliés à la prestation « Vendre une maison héritée ». Chaque règle vient du modèle de compromis wallon des notaires (V.15) ou de notaire.be, cités dans `sources`.
 
 Sur `/guides/`, le thème porte une phrase d’introduction (`THEME_LEADS` dans `scripts/pages/render.cjs`) et renvoie aussi à des guides d’autres thèmes qui relèvent des mêmes situations (`THEME_ALSO` : préemption, acheteur qui se retire, conjoint survivant, héritier mineur, etc.), sans les déplacer. Le build refuse un guide inconnu dans cette liste.

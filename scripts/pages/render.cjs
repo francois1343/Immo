@@ -540,7 +540,7 @@ const THEMES = {
 /* A theme may introduce itself and point to guides of other themes that
    belong to it as well: the guides keep their own theme, nothing moves. */
 const THEME_LEADS = {
-  cas: "Un décès avant l’acte, un sinistre, un droit de préemption : des situations rares, que le compromis et la loi ont prévues. Voici comment chacune se règle.",
+  cas: "Un décès ou une séparation avant l’acte, un sinistre, un droit de préemption : des situations rares, que le compromis et la loi ont prévues. Voici comment chacune se règle.",
 };
 const THEME_ALSO = {
   cas: [
