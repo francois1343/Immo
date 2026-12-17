@@ -78,6 +78,7 @@ ${group("Pages principales", statics)}
 ${group("Prestations", by("service"))}
 ${group("Secteurs", by("commune"))}
 ${group("Villages", by("locality"))}
+${group("Parc immobilier par commune", by("housing"))}
 ${perService}
 ${group("Guides", [...by("guide-index"), ...by("guide")])}
 ${group("Actualités & conseils", [...by("article-index"), ...by("article")])}

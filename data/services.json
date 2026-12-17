@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedOn": "2026-11-20",
+  "updatedOn": "2026-12-07",
   "about": "Catalogue des prestations présentées par le site. Source unique des pages de service et de leurs déclinaisons par commune et par village. Jetons acceptés dans les textes locaux : {lieu}, {a} (à Chimay, dans les villages de Couvin), {de}, {commune}, {deCommune}. communePages : all ou none (none = la page de la commune tient lieu de déclinaison). localityPages : true pour décliner par village ; un village sans repères propres suffisants reste en brouillon.",
   "services": [
     {
@@ -360,10 +360,412 @@
           "Faire le point sur l’équipement, les servitudes et l’aléa d’inondation.",
           "Clarifier les limites, au besoin par un bornage."
         ],
-        "cta": "Parler de la vente de mon terrain"
+        "cta": "Parler de la vente de mon terrain",
+        "stockTitle": "Construire et habiter {a} : les chiffres"
       },
-      "communePages": "none",
-      "consolidation": "vérifications identiques d’une commune à l’autre ; seul le service d’urbanisme change, et il figure sur la page de la commune"
+      "communePages": "all",
+      "stock": "land"
+    },
+    {
+      "id": "vendre-villa",
+      "slug": "vendre-villa",
+      "label": "Vendre une villa",
+      "short": "Vendre une villa",
+      "propertyType": "Maison",
+      "localityPages": false,
+      "requires": null,
+      "communePages": "all",
+      "stock": "detached",
+      "angleItems": [
+        "Le terrain : surface, orientation du jardin, vues et intimité, qui pèsent autant que la maison dans la valeur d’une villa {a}.",
+        "Les équipements qui comptent pour une grande maison : chauffage et son entretien, isolation de la toiture, châssis, garage ou car-port.",
+        "Le certificat PEB : sur une grande surface, le label se lit aussi comme un budget d’énergie ; Martin peut recommander un certificateur PEB agréé de son réseau.",
+        "Les permis des extensions, véranda, piscine ou abri de jardin, à rassembler avant le compromis."
+      ],
+      "hub": {
+        "title": "Vendre une villa quatre façades en Botte du Hainaut | Martin Snauwaert",
+        "h1": "Vendre une villa ou une maison quatre façades",
+        "eyebrow": "Vente · villa quatre façades",
+        "description": "Vendre une villa quatre façades entre Thuin, Chimay et Philippeville : valeur du terrain, PEB, permis des extensions et acheteurs ciblés, avec Martin Snauwaert.",
+        "intro": "Une villa se vend à un public précis : des familles qui veulent de l’espace, un jardin et du calme. Martin Snauwaert, installé à Barbençon, connaît ces acheteurs et la manière de leur présenter une grande maison.",
+        "sections": [
+          {
+            "h2": "Ce qui fait la valeur d’une villa",
+            "p": [
+              "Pour une quatre façades, la maison et son terrain forment un tout. L’acheteur compare la surface habitable, mais aussi l’orientation du jardin, l’intimité, l’accès et les annexes : garage, atelier, abri, piscine. Une estimation sérieuse regarde chacun de ces éléments sur place."
+            ],
+            "list": [
+              "La surface habitable et la distribution des pièces, de plain-pied ou à l’étage.",
+              "Le terrain : surface, orientation, plantations, clôtures et vues.",
+              "L’énergie : label PEB, isolation, chauffage, panneaux solaires éventuels.",
+              "Les annexes et leurs permis : véranda, garage, piscine, abri."
+            ]
+          },
+          {
+            "h2": "Préparer les documents en amont",
+            "p": [
+              "Une grande maison a souvent connu plusieurs chantiers. Rassembler tôt les permis d’urbanisme des transformations, les factures d’isolation ou de toiture et les attestations d’entretien évite les questions sans réponse au moment du compromis. Martin coordonne les documents obligatoires et peut vous mettre en relation avec les professionnels de son réseau : certificateur PEB, organisme agréé pour le contrôle électrique, géomètre-expert."
+            ]
+          },
+          {
+            "h2": "Présenter une villa à ses acheteurs",
+            "p": [
+              "Les acheteurs d’une villa viennent souvent de plus loin : Charleroi, Mons, Bruxelles, parfois la France voisine. Des photos du jardin en saison, un plan clair des pièces et une description fidèle des équipements leur permettent de décider de la visite à distance. La visite elle-même se prépare pour laisser voir les volumes et la lumière."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Le jardin compte-t-il dans le prix d’une villa ?",
+            "Oui : le terrain fait partie de la valeur. Sa surface, son orientation et son aménagement sont examinés lors de l’estimation, avec la maison."
+          ],
+          [
+            "Faut-il un permis pour la véranda ou la piscine avant de vendre ?",
+            "Les transformations soumises à permis doivent être en ordre ou régularisées. Les renseignements urbanistiques de la commune indiquent les permis délivrés ; Martin fait ce point avec vous avant la mise en vente."
+          ],
+          [
+            "Combien de temps faut-il pour vendre une villa ?",
+            "Le délai dépend du prix, de l’état et de la saison. Une villa au prix juste et bien présentée trouve son acheteur dans un délai raisonnable ; Martin vous donne un calendrier réaliste dès l’estimation."
+          ]
+        ]
+      },
+      "local": {
+        "title": "Vendre une villa {a} | Martin Snauwaert",
+        "h1": "Vendre une villa ou une quatre façades {a}",
+        "eyebrow": "Vente · villa · {lieu}",
+        "description": "Vendre une villa quatre façades {a} : maisons du même type dans la commune, valeur du terrain, PEB et documents, avec Martin Snauwaert, agent IPI.",
+        "lead": "Vous vendez une villa ou une maison quatre façades {a} ? Voici ce que les chiffres officiels disent des maisons de la commune, et ce que les acheteurs examinent.",
+        "angleTitle": "Ce que l’on regarde pour une villa {a}",
+        "stockTitle": "Les maisons quatre façades {a} en chiffres",
+        "summaryTitle": "Avant la mise en vente",
+        "summary": [
+          "Faire estimer la maison et son terrain ensemble, sur place.",
+          "Rassembler permis, factures de travaux et attestations d’entretien.",
+          "Commander le certificat PEB et le contrôle électrique.",
+          "Préparer des photos du jardin et un plan des pièces."
+        ],
+        "cta": "Parler de la vente de ma villa"
+      }
+    },
+    {
+      "id": "vendre-maison-mitoyenne",
+      "slug": "vendre-maison-mitoyenne",
+      "label": "Vendre une maison mitoyenne",
+      "short": "Maison mitoyenne",
+      "propertyType": "Maison",
+      "localityPages": false,
+      "requires": null,
+      "communePages": "all",
+      "stock": "terraced",
+      "angleItems": [
+        "La situation : distance aux commerces, à l’école, à l’arrêt de bus ou à la gare, premier argument d’une maison de centre {a}.",
+        "Les murs mitoyens, la toiture et les gouttières partagées : leur état et les travaux faits avec les voisins se documentent.",
+        "L’extérieur : cour, jardin de ville, terrasse ou garage, qui distinguent une mitoyenne de ses voisines.",
+        "Le certificat PEB, souvent favorable aux maisons mitoyennes grâce aux murs partagés ; Martin peut vous recommander un certificateur PEB agréé de son réseau."
+      ],
+      "hub": {
+        "title": "Vendre une maison mitoyenne ou trois façades | Martin Snauwaert",
+        "h1": "Vendre une maison mitoyenne ou une trois façades",
+        "eyebrow": "Vente · maison mitoyenne",
+        "description": "Vendre une maison mitoyenne ou trois façades en Botte du Hainaut : situation, extérieur, mitoyenneté et PEB, les atouts à mettre en avant avec Martin Snauwaert.",
+        "intro": "Maison de rue, de village ou de bourg, la mitoyenne a ses acheteurs : jeunes ménages, primo-acquérants, investisseurs, personnes qui veulent vivre près des services. Martin Snauwaert vous aide à lui donner toute sa place sur le marché.",
+        "sections": [
+          {
+            "h2": "Les atouts d’une maison mitoyenne",
+            "list": [
+              "Une situation centrale, proche des commerces, des écoles et des transports.",
+              "Un budget d’achat accessible, qui élargit le nombre d’acheteurs.",
+              "Des murs partagés qui limitent les pertes de chaleur.",
+              "Un entretien extérieur réduit."
+            ],
+            "after": "Une annonce réussie part de ces atouts et les illustre : photo de la rue, de la cour ou du jardin, plan des pièces."
+          },
+          {
+            "h2": "La mitoyenneté : ce que l’acheteur demande",
+            "p": [
+              "Les murs, la toiture ou les égouts partagés avec les voisins suscitent des questions. Réunir les factures des travaux communs, les éventuels accords écrits et les servitudes connues permet d’y répondre simplement. Le notaire reprend ces éléments dans l’acte."
+            ]
+          },
+          {
+            "h2": "Une maison trois façades",
+            "p": [
+              "La trois façades, ou demi-fermée, combine la situation d’une maison de rue et un côté libre : fenêtres supplémentaires, accès latéral, parfois un garage. Ces éléments se mettent en avant dans la description et sur les photos."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Une maison mitoyenne se vend-elle bien ?",
+            "Oui, lorsqu’elle est au prix juste : son budget accessible et sa situation intéressent un large public, des primo-acquérants aux investisseurs."
+          ],
+          [
+            "Faut-il l’accord des voisins pour vendre ?",
+            "Non. La mitoyenneté se transmet avec la maison ; il suffit d’informer l’acheteur des éléments communs connus."
+          ],
+          [
+            "Le certificat PEB est-il meilleur pour une mitoyenne ?",
+            "Les murs partagés limitent les pertes de chaleur, ce qui joue souvent en faveur du label. Le certificat, établi par un certificateur agréé, reste propre à chaque maison."
+          ]
+        ]
+      },
+      "local": {
+        "title": "Vendre une maison mitoyenne {a} | Martin Snauwaert",
+        "h1": "Vendre une maison mitoyenne ou trois façades {a}",
+        "eyebrow": "Vente · maison mitoyenne · {lieu}",
+        "description": "Vendre une maison mitoyenne ou trois façades {a} : place de ces maisons dans la commune, atouts à mettre en avant et documents, avec Martin Snauwaert.",
+        "lead": "Vous vendez une maison mitoyenne ou une trois façades {a} ? Voici ce que disent les chiffres officiels des maisons de la commune, et les atouts à présenter aux acheteurs.",
+        "angleTitle": "Les atouts d’une maison mitoyenne {a}",
+        "stockTitle": "Les maisons mitoyennes et trois façades {a} en chiffres",
+        "summaryTitle": "Avant la mise en vente",
+        "summary": [
+          "Décrire la situation : services, écoles, transports à proximité.",
+          "Rassembler les factures des travaux communs et les accords de mitoyenneté.",
+          "Commander le certificat PEB et le contrôle électrique.",
+          "Photographier la cour, le jardin ou la terrasse."
+        ],
+        "cta": "Parler de la vente de ma maison"
+      }
+    },
+    {
+      "id": "vendre-fermette",
+      "slug": "vendre-fermette",
+      "label": "Vendre une fermette",
+      "short": "Fermette ou ferme",
+      "propertyType": "Maison",
+      "localityPages": false,
+      "requires": null,
+      "communePages": "all",
+      "stock": "farm",
+      "angleItems": [
+        "L’affectation au plan de secteur de la maison, des dépendances et des prairies, à vérifier pour chaque parcelle d’une fermette {a}.",
+        "Les dépendances : grange, étable, hangar, et ce qu’il est permis d’en faire.",
+        "L’assainissement des eaux usées : égout ou système d’épuration individuelle selon la zone.",
+        "Les prairies éventuellement louées à un agriculteur : un bail à ferme se transmet avec la terre et se signale à l’acheteur."
+      ],
+      "hub": {
+        "title": "Vendre une fermette ou une ferme en Wallonie | Martin Snauwaert",
+        "h1": "Vendre une fermette ou une ancienne ferme",
+        "eyebrow": "Vente · fermette",
+        "description": "Vendre une fermette ou une ferme dans la Botte du Hainaut et l’Entre-Sambre-et-Meuse : bâtiments, dépendances, prairies, bail à ferme, avec Martin Snauwaert.",
+        "intro": "Fermettes en pierre du pays, anciennes fermes en carré, longères avec dépendances : la campagne entre Thuin, Chimay et Philippeville en compte beaucoup. Martin Snauwaert, installé à Barbençon, accompagne leur vente du premier avis de valeur jusqu’à l’acte.",
+        "sections": [
+          {
+            "h2": "Une estimation bâtiment par bâtiment",
+            "p": [
+              "Une fermette réunit souvent plusieurs éléments à évaluer séparément : l’habitation, les dépendances, le jardin et parfois des prairies. Chacun a sa valeur et son public ; l’estimation les additionne en tenant compte de ce qu’il est permis d’en faire."
+            ],
+            "list": [
+              "L’habitation : surface, état, énergie, confort.",
+              "Les dépendances : grange, écurie, hangar, leur état et leurs possibilités.",
+              "Le terrain : jardin, verger, prairies, accès.",
+              "La situation urbanistique de chaque parcelle."
+            ]
+          },
+          {
+            "h2": "Les vérifications propres à la campagne",
+            "p": [
+              "Une fermette demande quelques contrôles de plus qu’une maison de rue : le plan de secteur pour chaque parcelle, l’assainissement des eaux usées, la citerne à mazout éventuelle, les servitudes de passage et les baux sur les terres. Martin s’en charge avec vous et fait appel, si besoin, aux professionnels de son réseau : géomètre-expert, certificateur PEB, organisme de contrôle électrique."
+            ],
+            "more": [
+              "Vendre une fermette : le guide complet",
+              "/guides/vendre-fermette/"
+            ]
+          },
+          {
+            "h2": "Les acheteurs d’une fermette",
+            "p": [
+              "Familles en quête d’espace, amateurs de chevaux, porteurs d’un projet de gîte, artisans qui cherchent un atelier : les acheteurs d’une fermette ont des projets variés. L’annonce les aide à se projeter en décrivant précisément les dépendances et le terrain."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Peut-on vendre la fermette et garder une partie des prairies ?",
+            "Oui, une division est possible ; elle se prépare avec un géomètre-expert et le notaire, et peut demander des formalités urbanistiques selon le projet."
+          ],
+          [
+            "Que se passe-t-il si une prairie est louée à un agriculteur ?",
+            "Le bail à ferme continue avec le nouveau propriétaire, et le locataire peut disposer d’un droit de préemption. Votre notaire vérifie ce point avant la vente."
+          ],
+          [
+            "Faut-il un certificat PEB pour une grange ?",
+            "Le certificat PEB concerne les logements. Pour les dépendances non habitées, Martin fait le point avec vous et le certificateur sur ce qui doit être certifié."
+          ]
+        ]
+      },
+      "local": {
+        "title": "Vendre une fermette {a} | Martin Snauwaert",
+        "h1": "Vendre une fermette ou une ferme {a}",
+        "eyebrow": "Vente · fermette · {lieu}",
+        "description": "Vendre une fermette ou une ancienne ferme {a} : maisons rurales de la commune, dépendances, prairies, assainissement et bail à ferme, avec Martin Snauwaert.",
+        "lead": "Vous vendez une fermette ou une ancienne ferme {a} ? Voici ce que disent les chiffres officiels du bâti de la commune, et les vérifications propres à un bien rural.",
+        "angleTitle": "Les vérifications pour une fermette {a}",
+        "stockTitle": "Fermes et maisons rurales {a} en chiffres",
+        "summaryTitle": "Avant la mise en vente",
+        "summary": [
+          "Faire estimer l’habitation, les dépendances et les terres sur place.",
+          "Vérifier le plan de secteur de chaque parcelle.",
+          "Rassembler les baux éventuels sur les prairies.",
+          "Faire le point sur l’assainissement et la citerne à mazout."
+        ],
+        "cta": "Parler de la vente de ma fermette"
+      }
+    },
+    {
+      "id": "vendre-maison-heritee",
+      "slug": "vendre-maison-heritee",
+      "label": "Vendre une maison héritée",
+      "short": "Maison héritée",
+      "propertyType": "Maison",
+      "localityPages": false,
+      "requires": null,
+      "communePages": "all",
+      "stock": "inherited",
+      "angleItems": [
+        "Le notaire chargé de la succession établit qui sont les héritiers ; la déclaration de succession se dépose dans les quatre mois du décès.",
+        "Tous les héritiers décident ensemble : prix, calendrier, interlocuteur unique pour un bien {a}.",
+        "La maison inoccupée se protège : assurance prévenue, maison hors gel, compteurs relevés."
+      ],
+      "hub": {
+        "title": "Vendre une maison héritée : estimation et vente | Martin Snauwaert",
+        "h1": "Vendre une maison reçue en héritage",
+        "eyebrow": "Vente · succession",
+        "description": "Vendre une maison héritée dans la Botte du Hainaut ou l’Entre-Sambre-et-Meuse : estimation, accord des héritiers, justice de paix et documents, avec Martin Snauwaert.",
+        "intro": "Une maison reçue en succession se vend souvent à plusieurs, à distance, dans un moment chargé. Martin Snauwaert vous donne un avis de valeur argumenté et sert d’interlocuteur unique pour toute la famille.",
+        "sections": [
+          {
+            "h2": "Un avis de valeur pour décider ensemble",
+            "p": [
+              "Vendre, garder ou racheter la part des autres : les héritiers décident plus sereinement avec une valeur argumentée en main. Martin visite la maison, analyse son état et les ventes comparables du secteur, et remet le même avis à chacun."
+            ],
+            "more": [
+              "Vendre un bien reçu en succession : les étapes",
+              "/guides/vendre-bien-succession/"
+            ]
+          },
+          {
+            "h2": "Quand un héritier est mineur ou protégé",
+            "p": [
+              "La vente d’un bien dont un mineur ou une personne protégée est copropriétaire demande l’autorisation du juge de paix compétent. Le notaire prépare la requête ; le délai de cette étape s’intègre au calendrier de la vente dès le départ. Chaque page communale ci-dessous indique la justice de paix compétente."
+            ]
+          },
+          {
+            "h2": "Une maison longtemps habitée",
+            "p": [
+              "Une maison occupée de longues années par la même personne a son charme et ses questions : chauffage ancien, installation électrique d’origine, travaux à prévoir. Un état des lieux technique et les documents obligatoires — certificat PEB, contrôle électrique, extrait de la BDES — se préparent pendant que la famille vide la maison. Martin coordonne ces démarches et peut faire intervenir les professionnels de son réseau."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Peut-on mettre en vente avant la fin de la succession ?",
+            "La mise en vente peut se préparer tôt ; la signature se fait avec tous les héritiers, et le notaire veille à l’ordre des formalités."
+          ],
+          [
+            "Un héritier vit à l’étranger : est-ce un problème ?",
+            "Non. Il peut signer par procuration ; Martin lui transmet les mêmes informations qu’aux autres héritiers."
+          ],
+          [
+            "L’estimation sert-elle pour la déclaration de succession ?",
+            "Elle donne un repère de valeur. Votre notaire vous indique quelle évaluation retenir pour la déclaration."
+          ]
+        ]
+      },
+      "local": {
+        "title": "Vendre une maison héritée {a} | Martin Snauwaert",
+        "h1": "Vendre une maison reçue en héritage {a}",
+        "eyebrow": "Vente · succession · {lieu}",
+        "description": "Vendre une maison héritée {a} : justice de paix compétente, accord des héritiers, documents et estimation, avec Martin Snauwaert, agent immobilier IPI.",
+        "lead": "Vous avez hérité d’une maison {a} ? Voici les démarches dans l’ordre, la juridiction compétente pour la commune et ce que disent les chiffres des maisons du secteur.",
+        "angleTitle": "Les démarches pour une maison héritée {a}",
+        "stockTitle": "Les maisons {a} en chiffres",
+        "summaryTitle": "Pour avancer sereinement",
+        "summary": [
+          "Contacter le notaire de la succession.",
+          "Faire estimer la maison pour décider ensemble.",
+          "Désigner un héritier interlocuteur.",
+          "Préparer les documents obligatoires pendant le tri."
+        ],
+        "cta": "Parler de la maison héritée"
+      }
+    },
+    {
+      "id": "vendre-maison-commerce",
+      "slug": "vendre-maison-commerce",
+      "label": "Vendre une maison de commerce",
+      "short": "Maison de commerce",
+      "propertyType": "Commerce",
+      "localityPages": false,
+      "requires": null,
+      "communePages": "all",
+      "stock": "shops",
+      "angleItems": [
+        "L’affectation commerciale du rez-de-chaussée et le logement à l’étage, vérifiés dans les permis et les renseignements urbanistiques.",
+        "Le bail commercial en cours, s’il y en a un : durée, loyer, renouvellement, qui passent à l’acheteur.",
+        "La visibilité : vitrine, passage, stationnement, éléments que l’acheteur d’un commerce {a} examine en premier."
+      ],
+      "hub": {
+        "title": "Vendre une maison de commerce avec logement | Martin Snauwaert",
+        "h1": "Vendre une maison de commerce ou un rez commercial",
+        "eyebrow": "Vente · maison de commerce",
+        "description": "Vendre une maison de commerce avec logement en Botte du Hainaut : affectation, bail commercial, visibilité et acheteurs, avec Martin Snauwaert, agent IPI.",
+        "intro": "Une maison de commerce intéresse à la fois des commerçants, des indépendants et des investisseurs. Martin Snauwaert vous aide à présenter ses deux usages, commerce et logement, à chacun de ces publics.",
+        "sections": [
+          {
+            "h2": "Deux usages, deux lectures",
+            "p": [
+              "Le rez commercial et le logement se valorisent différemment. Un commerçant regarde la vitrine, le passage et la surface de vente ; un investisseur regarde le loyer et la durée du bail ; un particulier peut envisager de tout habiter, si les permis le permettent. L’estimation tient compte de ces trois lectures."
+            ]
+          },
+          {
+            "h2": "Les documents propres à un commerce",
+            "list": [
+              "Les permis et l’affectation des locaux, qui disent ce qu’il est permis d’y exercer.",
+              "Le bail commercial et ses avenants, si le rez est loué.",
+              "Les certificats PEB : un pour le logement, et, selon le cas, un pour la partie non résidentielle.",
+              "Le contrôle de l’installation électrique."
+            ],
+            "after": "Martin coordonne ces pièces avec vous et votre notaire, et vous met en relation avec les professionnels de son réseau quand une attestation manque."
+          },
+          {
+            "h2": "Vendre un commerce loué",
+            "p": [
+              "Un rez loué se vend avec son locataire : le bail commercial se poursuit avec l’acheteur. Pour un investisseur, un bail en cours et un loyer régulier sont des atouts ; les documents du bail font partie du dossier de vente."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Peut-on transformer le commerce en logement ?",
+            "Un changement d’affectation peut demander un permis d’urbanisme. La commune vous renseigne ; Martin fait ce point avec vous avant la mise en vente."
+          ],
+          [
+            "Le locataire commerçant doit-il quitter les lieux ?",
+            "Non : le bail commercial continue avec le nouveau propriétaire, aux conditions prévues."
+          ],
+          [
+            "Qui achète une maison de commerce ?",
+            "Des commerçants et indépendants qui veulent vivre au-dessus de leur activité, des investisseurs, et parfois des particuliers qui la transforment selon les permis."
+          ]
+        ]
+      },
+      "local": {
+        "title": "Vendre une maison de commerce {a} | Martin Snauwaert",
+        "h1": "Vendre une maison de commerce {a}",
+        "eyebrow": "Vente · commerce · {lieu}",
+        "description": "Vendre une maison de commerce avec logement {a} : place du commerce dans la commune, bail commercial, affectation et documents, avec Martin Snauwaert.",
+        "lead": "Vous vendez une maison de commerce ou un rez commercial avec logement {a} ? Voici les chiffres officiels du bâti de la commune et les points que vérifient les acheteurs.",
+        "angleTitle": "Ce que vérifie l’acheteur d’un commerce {a}",
+        "stockTitle": "Maisons de commerce {a} en chiffres",
+        "summaryTitle": "Avant la mise en vente",
+        "summary": [
+          "Vérifier l’affectation des locaux et les permis.",
+          "Rassembler le bail commercial et ses avenants.",
+          "Commander les certificats PEB nécessaires et le contrôle électrique.",
+          "Décrire la vitrine, le passage et le stationnement."
+        ],
+        "cta": "Parler de la vente de mon commerce"
+      }
     },
     {
       "id": "agent",
@@ -386,7 +788,10 @@
               "En Belgique, la profession d’agent immobilier est réglementée. Seule une personne inscrite à l’Institut professionnel des agents immobiliers (IPI) peut l’exercer comme indépendant. L’agent est soumis à un code de déontologie et au contrôle de l’IPI.",
               "Le numéro d’agrément de Martin est le 513.699. Il peut être vérifié dans le registre public de l’IPI."
             ],
-            "link": ["Vérifier l’agrément IPI", "https://www.ipi.be/agent-immobilier?keys=513699"]
+            "link": [
+              "Vérifier l’agrément IPI",
+              "https://www.ipi.be/agent-immobilier?keys=513699"
+            ]
           },
           {
             "h2": "Sa façon de travailler",

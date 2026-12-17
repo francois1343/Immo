@@ -4,6 +4,7 @@
 const P = require("../partials.cjs");
 const E = require("./emblems.cjs");
 const T = require("./stories.cjs");
+const F = require("./figures.cjs");
 const { esc } = P;
 const nf = new Intl.NumberFormat("fr-BE");
 const TEL = { href: "tel:+32493057184", label: "0493 05 71 84" };
@@ -37,7 +38,8 @@ ${paragraphs(s.p)}
 ${s.steps ? steps(s.steps) : ""}
 ${s.list ? list(s.list.map(esc)) : ""}
 ${s.after ? `<p>${esc(s.after)}</p>` : ""}${s.link ? `
-<p class="section-more">${ext(s.link[1], s.link[0])}</p>` : ""}
+<p class="section-more">${ext(s.link[1], s.link[0])}</p>` : ""}${s.more ? `
+<p class="section-more">À lire aussi : <a href="${s.more[1]}">${esc(s.more[0])}</a></p>` : ""}
 </section>`,
     )
     .join("\n");
@@ -248,6 +250,19 @@ function angle(ctx, s, c, l, src) {
     items.push("La même carte régionale indique l’aléa d’inondation, à vérifier avant d’annoncer un prix.");
     items.push("L’équipement de la parcelle (voirie, eau, électricité, égouttage) et ses limites se vérifient sur place.");
     src.add(GEOPORTAL, "Plan de secteur et aléa d’inondation");
+  } else if (s.angleItems) {
+    const place = l ? ctx.placeOfLocality(l) : ctx.placeOfCommune(c);
+    s.angleItems.forEach((t) => items.push(esc(ctx.fill(t, place, c))));
+    if (s.stock === "inherited" && L.justice) {
+      const j = L.justice.justiceDePaix || {};
+      const seats = (L.justice.cantonSeats || []).map((x) => esc(x.address || x.name)).join(" ou ");
+      items.push(`Lorsqu’un héritier est mineur ou protégé, la vente demande l’autorisation de la ${j.url ? ext(j.url, j.name) : esc(j.name)}${j.address ? `, ${esc(j.address)}` : seats ? ` (greffes : ${seats})` : ""}, compétente pour la commune ${esc(ctx.de(c.commune))}.`);
+      src.add(j.url || L.justice.source, "Justice de paix compétente");
+      facts++;
+    }
+    items.push(`Les renseignements urbanistiques se demandent au ${urb}.`);
+    const st = station();
+    if (st) items.push(`Une gare SNCB dans la commune (${st}) : un atout pour les acheteurs qui travaillent en ville.`);
   } else if (s.id === "vendre-appartement") {
     items.push("Les informations de la copropriété se demandent au syndic de l’immeuble avant le compromis.");
     items.push(`Les renseignements urbanistiques se demandent au ${urb}.`);
@@ -283,6 +298,7 @@ function serviceCommune(ctx, s, c) {
   const fr = factRows(ctx, c, src);
   src.add((ctx.data.local.communes[c.id] || {}).adminAddressSource, "Administration communale");
   const market = s.id === "estimation" || s.id === "vendre-maison" ? marketBlock(ctx, c, src, "houses-only") : s.id === "vendre-appartement" ? marketBlock(ctx, c, src, "apartments") : { html: "", facts: 0 };
+  const stock = F.stockBlock(ctx, s, c, src);
   const near = ctx.neighbours(ctx.data, c).filter((n) => ctx.has(`/${s.slug}/${n.id}/`)).map((n) => [`/${s.slug}/${n.id}/`, P.publicName(n)]);
   const villages = s.localityPages
     ? P.targetedLocalities(c).map((l) => [`/${s.slug}/${c.id}/${P.slug(l.name)}/`, l.name]).filter(([href]) => ctx.has(href))
@@ -298,6 +314,7 @@ ${dl(fr.rows)}
 <p>${s.id === "agent" ? "" : esc(presence(c)) + " "}<a href="${P.communeRoute(c)}">Le secteur ${esc(place.lieu)} en détail</a>.</p>
 </section>
 ${market.html}
+${stock.html}
 <section class="block"><h2>${esc(s.local.summaryTitle)}</h2>
 ${list(s.local.summary.map(esc), "check-list")}
 <p><a href="/${s.slug}/">${esc(s.label)} : la prestation en détail</a>.</p>
@@ -312,7 +329,7 @@ ${cta(f(s.local.cta), "Un premier échange, sans document à préparer.", P.esti
   /* The address of the commune administration, given in the questions above,
      is a sourced local fact like the others. */
   const admin = (ctx.data.local.communes[c.id] || {}).adminAddress ? 1 : 0;
-  return { html, facts: a.facts + fr.facts + market.facts + admin };
+  return { html, facts: a.facts + fr.facts + market.facts + stock.facts + admin };
 }
 
 function serviceLocality(ctx, s, c, l) {
@@ -333,6 +350,7 @@ ${a.html}
 </section>
 <section class="block"><h2>Repères : ${esc(l.name)}</h2>
 ${dl(lf.rows)}
+${F.villageSentence(ctx, c, l) ? `<p>${esc(F.villageSentence(ctx, c, l))}</p>` : ""}
 <p>${esc(presence(c, l))} <a href="${P.localityRoute(c, l)}">${esc(l.name)} en détail</a>.</p>
 </section>
 <section class="block"><h2>${esc(s.local.summaryTitle)}</h2>
@@ -379,6 +397,9 @@ function localityFacts(ctx, c, l, src) {
     src.add("https://www.beauxvillages.be/", "Plus Beaux Villages de Wallonie");
     facts++;
   }
+  const vr = F.villageRows(ctx, c, l, src);
+  rows.push(...vr.rows);
+  facts += vr.facts;
   const lm = k.landmarks.filter((x) => P.key(x.locality || "") === P.key(l.name));
   if (lm.length) {
     rows.push(["Repères", lm.map((x) => esc(x.text)).join(" ; ")]);
@@ -413,6 +434,7 @@ ${c.publicLabel ? `<p>Dans la commune ${esc(ctx.de(c.commune))}, Martin intervie
 ${own.length ? linkGrid(own.map(([h, n, cp]) => [h, n, cp]), "compact") : ""}
 ${dl(fr.rows)}
 </section>
+${ctx.has(F.housingRoute(c)) ? `<p class="section-more"><a href="${F.housingRoute(c)}">Villages, maisons et logements ${esc(ctx.de(c.commune))} : le parc immobilier en chiffres</a></p>` : ""}
 ${k.landmarks.length ? `<section class="block"><h2>Repères du secteur</h2>\n${list(k.landmarks.map((x) => esc(x.text) + (x.locality ? ` <span class="quiet">(${esc(x.locality)})</span>` : "")))}\n</section>` : ""}
 ${admin.html}
 ${market.html}
@@ -444,6 +466,7 @@ function locality(ctx, c, l) {
 <div class="content wide">
 <section class="block"><h2>${esc(l.name)} en bref</h2>
 ${dl(lf.rows)}
+${F.villageSentence(ctx, c, l) ? `<p>${esc(F.villageSentence(ctx, c, l))} <a href="${F.housingRoute(c)}">Les villages et les maisons ${esc(ctx.de(c.commune))} en chiffres</a>.</p>` : ""}
 </section>
 ${admin.html}
 <section class="block"><h2>Les prestations pour un bien ${esc(place.a)}</h2>
@@ -503,10 +526,45 @@ const dateline = (x) =>
   `<p class="dateline">${esc(T.CATEGORIES[x.category])} · publié le <time datetime="${x.publishedOn}">${esc(frDate(x.publishedOn))}</time>${
     x.updatedOn && x.updatedOn > x.publishedOn ? ` · mis à jour le <time datetime="${x.updatedOn}">${esc(frDate(x.updatedOn))}</time>` : ""
   }</p>`;
+/* Themes of the library of practical guides (data/guides-library.json). */
+const THEMES = {
+  documents: "Documents, PEB et urbanisme",
+  prix: "Prix, estimation et négociation",
+  vente: "Mise en vente et signature",
+  famille: "Famille et situations de vie",
+  cas: "Les cas particuliers",
+  fiscalite: "Fiscalité, frais et financement",
+  biens: "Biens particuliers",
+  acheteurs: "Les acheteurs et vos choix de vente",
+};
+/* A theme may introduce itself and point to guides of other themes that
+   belong to it as well: the guides keep their own theme, nothing moves. */
+const THEME_LEADS = {
+  cas: "Un décès ou une séparation avant l’acte, un sinistre, un droit de préemption : des situations rares, que le compromis et la loi ont prévues. Voici comment chacune se règle.",
+};
+const THEME_ALSO = {
+  cas: [
+    "acheteur-se-retire",
+    "droit-preemption-wallonie",
+    "conjoint-survivant-logement",
+    "renoncer-succession-maison",
+    "vendre-bien-heritier-mineur",
+    "vendre-bien-personne-protegee",
+    "vendre-bien-indivision",
+    "vendre-maison-viager",
+    "vendre-apres-sinistre",
+  ],
+};
+const alsoOf = (ctx, theme) =>
+  (THEME_ALSO[theme] || []).map((slug) => ctx.data.guides.find((x) => x.slug === slug)).filter(Boolean);
 function guide(ctx, g) {
   const src = (g.sources || []).map(([label, url]) => `<li>${ext(url, label)}</li>`);
   const related = ctx.data.services.filter((s) => (g.related || []).includes(s.id)).map((s) => [`/${s.slug}/`, s.label]);
-  const others = ctx.data.guides.filter((x) => x.slug !== g.slug).map((x) => [`/guides/${x.slug}/`, x.short || x.h1]);
+  /* A guide of the library links to its own theme; the first guides keep linking to each other. */
+  const others = ctx.data.guides
+    .filter((x) => x.slug !== g.slug && (x.theme || null) === (g.theme || null))
+    .concat(alsoOf(ctx, g.theme).filter((x) => x.slug !== g.slug))
+    .map((x) => [`/guides/${x.slug}/`, x.short || x.h1]);
   const body = editorialBody(ctx, g.sections);
   return `${intro({ eyebrow: g.eyebrow || "Guide vendeur", h1: g.h1, lead: g.intro })}
 <div class="content wide">
@@ -514,15 +572,25 @@ ${g.publishedOn ? dateline(g) + "\n" : ""}${g.weather ? T.weatherBlock({ link: f
 ${faq((g.faq || []).map(([q, a]) => [q, esc(a)]))}
 ${src.length ? `<section class="block sources"><h2>Sources officielles</h2>\n<ul>\n${src.join("\n")}\n</ul>\n<p class="quiet">Guide d’information générale, mis à jour le ${esc(frDate(g.updatedOn))}. Il ne remplace pas l’avis de votre notaire pour votre situation.</p></section>` : ""}
 ${related.length ? `<section class="block"><h2>Prestations liées</h2>\n${chips(related)}\n</section>` : ""}
-${others.length ? `<section class="block"><h2>Autres guides</h2>\n${chips(others)}\n</section>` : ""}
+${others.length ? `<section class="block"><h2>${g.theme ? "Dans le même thème : " + esc(THEMES[g.theme][0].toLowerCase() + THEMES[g.theme].slice(1)) : "Autres guides"}</h2>\n${chips(others)}\n${g.theme ? '<p class="section-more"><a href="/guides/">Tous les guides</a></p>' : ""}\n</section>` : ""}
 ${cta("Une question sur votre vente ?", "Martin fait le point avec vous, sans engagement de vendre.", "/estimation/", "Votre projet")}
 </div>`;
 }
 function guideIndex(ctx) {
   return `${intro({ eyebrow: "Guides vendeurs", h1: "Guides pour préparer une vente immobilière en Wallonie", lead: "Des réponses pratiques, appuyées sur des sources officielles, aux questions qui reviennent avant une vente." })}
 <div class="content wide">
-${linkGrid(ctx.data.guides.map((g) => [`/guides/${g.slug}/`, g.short || g.h1, g.teaser || ""]), "guides")}
+${linkGrid(ctx.data.guides.filter((g) => !g.theme).map((g) => [`/guides/${g.slug}/`, g.short || g.h1, g.teaser || ""]), "guides")}
 </div>
+${Object.entries(THEMES)
+  .map(([id, label]) => [id, label, ctx.data.guides.filter((g) => g.theme === id)])
+  .filter(([, , rows]) => rows.length)
+  .map(([id, label, rows]) => `<div class="content wide"><section class="block" aria-labelledby="theme-${id}"><h2 id="theme-${id}">${esc(label)}</h2>
+${THEME_LEADS[id] ? `<p>${esc(THEME_LEADS[id])}</p>
+` : ""}${linkGrid(rows.map((g) => [`/guides/${g.slug}/`, g.short || g.h1, g.teaser || ""]), "guides")}
+${alsoOf(ctx, id).length ? `<p class="section-more">Aussi dans ces situations :</p>
+${chips(alsoOf(ctx, id).map((g) => [`/guides/${g.slug}/`, g.short || g.h1]))}
+` : ""}</section></div>`)
+  .join("\n")}
 ${
   ctx.has(T.INDEX)
     ? `<section class="block stories-block" aria-labelledby="stories-title"><h2 id="stories-title">Actualités &amp; conseils</h2>
@@ -574,4 +642,92 @@ ${groups.join("\n")}
 ${cta("Une question sur votre bien ?", "Martin fait le point avec vous, sans engagement de vendre.", "/estimation/", "Votre projet")}
 </div>`;
 }
-module.exports = { serviceHub, serviceCommune, serviceLocality, commune, locality, guide, guideIndex, article, articleIndex, frDate, esc, faq, linkGrid, chips, intro, cta };
+/* ── Housing stock of a commune ────────────────────────────────────── */
+/* Links that follow the figures: the guides and services that answer what the
+   local housing stock implies for a sale. Only pages of this build. */
+function housingLinks(ctx, c, x) {
+  const m = x.me,
+    w = x.wal,
+    out = [];
+  const add = (href, label) => ctx.has(href) && !out.some(([h]) => h === href) && out.push([href, label]);
+  if (m.detached >= w.detached) add(`/vendre-villa/${c.id}/`, "Vendre une villa quatre façades");
+  if (m.terraced >= w.terraced - 10) add(`/vendre-maison-mitoyenne/${c.id}/`, "Vendre une maison mitoyenne");
+  if (m.old >= w.old) {
+    add(`/vendre-fermette/${c.id}/`, "Vendre une fermette");
+    add("/guides/ameliorer-label-peb/", "Améliorer le label PEB avant de vendre");
+    add("/guides/vendre-maison-humidite/", "Vendre une maison qui a connu l’humidité");
+  }
+  if (m.since1982 >= w.since1982) add("/guides/vendre-maison-recente/", "Vendre une maison récente");
+  if (m.heating < w.heating) add("/guides/chaudiere-entretien-vente/", "Chauffage : les attestations utiles");
+  add("/guides/trouver-certificateur-peb/", "Trouver un certificateur PEB");
+  add(`/vendre-terrain/${c.id}/`, "Vendre un terrain");
+  add(`/estimation-immobiliere/${c.id}/`, "Faire estimer un bien");
+  return out;
+}
+function housing(ctx, c) {
+  const x = F.stockOf(ctx, c);
+  const place = ctx.placeOfCommune(c),
+    src = new Sources(ctx.data.local.collectedOn);
+  const S = x.S,
+    C = x.C;
+  src.add(S.population.source, F.STATBEL_POP);
+  src.add(S.stock.source, F.STATBEL_STOCK);
+  const name = ctx.de(c.commune);
+  const villages = P.targetedLocalities(c)
+    .map((l) => ({ l, v: F.village(ctx, c, l) }))
+    .filter(({ v }) => v)
+    .sort((a, b) => b.v.population - a.v.population);
+  const dens = C.hectares ? Math.round((C.population * 100) / C.hectares) : null;
+  const change = C.population - C.populationBefore;
+  const vRows = villages
+    .map(({ l, v }) => {
+      const href = P.localityRoute(c, l);
+      const d = v.populationBefore != null ? v.population - v.populationBefore : null;
+      return `<tr><th scope="row"><a href="${href}">${esc(l.name)}</a></th><td>${F.nf.format(v.population)}</td><td>${d == null ? "—" : (d > 0 ? "+" : "") + F.nf.format(d)}</td><td>${F.nf.format(v.hectares)}</td><td>${v.density == null ? "—" : F.nf.format(v.density)}</td></tr>`;
+    })
+    .join("\n");
+  const biggest = villages[0],
+    densest = [...villages].sort((a, b) => (b.v.density || 0) - (a.v.density || 0))[0],
+    widest = [...villages].sort((a, b) => b.v.hectares - a.v.hectares)[0];
+  const villageText = [];
+  if (villages.length > 1) {
+    villageText.push(
+      `${biggest.l.name} est le village le plus peuplé du périmètre couvert, avec ${F.nf.format(biggest.v.population)} habitants${densest.l.name !== biggest.l.name ? `, et ${densest.l.name} le plus densément bâti (${F.nf.format(densest.v.density)} habitants au km²)` : ""}. ${widest.l.name !== biggest.l.name ? `${widest.l.name}, avec ${F.nf.format(widest.v.hectares)} hectares, est le plus étendu : l’habitat y est plus dispersé, entre bois, prairies et hameaux.` : ""}`,
+    );
+  }
+  const readings = F.readings(x, place.a === "à " + c.commune ? "à " + c.commune : "dans la commune " + name);
+  const links = housingLinks(ctx, c, x);
+  const scope = c.publicLabel
+    ? `Les chiffres du parc de bâtiments portent sur la commune ${name} entière ; le tableau des villages ne reprend que les villages où Martin intervient.`
+    : `Les chiffres portent sur la commune ${name} entière, villages compris.`;
+  const html = `${intro({ eyebrow: `Secteur · ${place.lieu} · chiffres officiels`, h1: `Maisons et villages ${name} : le parc immobilier en chiffres`, lead: `Combien d’habitants dans chaque village, quels types de maisons, de quelle époque, avec quels équipements : les chiffres officiels de Statbel pour la commune ${name}, et ce qu’ils changent pour une vente.`, mark: localMark(ctx, c) })}
+<div class="content wide">
+<section class="block"><h2>Les villages en chiffres</h2>
+<p>La commune ${name} compte ${F.nf.format(C.population)} habitants au 1er janvier ${S.population.year}, ${change === 0 ? "autant qu’un an plus tôt" : `pour ${F.nf.format(C.populationBefore)} un an plus tôt`}, sur ${F.nf.format(C.hectares)} hectares${dens != null ? `, soit ${F.nf.format(dens)} habitants au km²` : ""}.</p>
+${villages.length ? `<div class="table-wrap"><table class="data-table">
+<caption>Population par village au 1er janvier ${S.population.year}</caption>
+<thead><tr><th scope="col">Village</th><th scope="col">Habitants</th><th scope="col">Sur un an</th><th scope="col">Hectares</th><th scope="col">Habitants au km²</th></tr></thead>
+<tbody>
+${vRows}
+</tbody></table></div>` : ""}
+${villageText.map((t) => `<p>${esc(t)}</p>`).join("\n")}
+</section>
+<section class="block"><h2>Les maisons ${esc(name)} : types, âge et équipements</h2>
+<p>Au 1er janvier ${x.year}, le cadastre recense ${F.nf.format(x.me.buildings)} bâtiments dans la commune, dont ${F.nf.format(x.me.houses)} maisons d’habitation, et ${F.nf.format(x.me.dwellings)} logements.</p>
+${F.stockTable(x, c.commune)}
+${readings.map((t) => `<p>${esc(t)}</p>`).join("\n")}
+</section>
+<section class="block"><h2>Ce que ces chiffres changent pour votre vente</h2>
+<p>Un acheteur compare toujours votre maison à celles du même type et de la même époque dans le secteur. Ces chiffres situent votre bien ; seule une visite permet de l’estimer.</p>
+${chips(links)}
+</section>
+<section class="block"><h2>Lire ces chiffres</h2>
+<p>${esc(scope)} Les habitants sont comptés par Statbel au 1er janvier, par section statistique : chaque village correspond à la section de l’ancienne commune qui porte son nom. Le parc de bâtiments provient de la statistique cadastrale (SPF Finances) : une maison y est classée selon sa construction (fermée, demi-fermée ou ouverte), et les fermes et châteaux sont comptés avec les maisons de type ouvert.</p>
+<p><a href="${P.communeRoute(c)}">Le secteur ${esc(place.lieu)} en détail</a> · <a href="/estimation-immobiliere/">L’estimation immobilière</a></p>
+</section>
+${src.html()}
+${cta(`Votre maison ${place.a}`, "Martin situe votre bien parmi ceux du secteur, sur place.", P.estimateHref(c), "Votre projet")}
+</div>`;
+  return { html, facts: 2 + Math.min(villages.length, 4) + 4 };
+}
+module.exports = { THEMES, THEME_ALSO, housing, serviceHub, serviceCommune, serviceLocality, commune, locality, guide, guideIndex, article, articleIndex, frDate, esc, faq, linkGrid, chips, intro, cta };
